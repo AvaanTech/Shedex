@@ -1,15 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import { cities, images, metrics, pillars, processSteps, type Service } from "@/lib/content";
+import { cities, metrics, pillars, processSteps, services, type Service, type ServiceSlug } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { CountUp } from "./count-up";
 import { icons } from "./icons";
 import { Reveal } from "./reveal";
-import { ButtonLink, Container } from "./ui";
 
-/** Photo card linking to a service detail page. */
-export function ServiceCard({ service, index, large = false }: { service: Service; index: number; large?: boolean }) {
+/** Photo card linking to a service detail page. `text` overrides the homepage blurb (related-services cards use their own copy). */
+export function ServiceCard({ service, index, large = false, text = service.short }: { service: Service; index: number; large?: boolean; text?: string }) {
   const Icon = icons[service.icon];
   return (
     <Link
@@ -36,7 +35,7 @@ export function ServiceCard({ service, index, large = false }: { service: Servic
       <div className="relative">
         <Icon className="mb-5 size-7 text-gold" aria-hidden />
         <h3 className={cn("font-display leading-tight", large ? "text-3xl sm:text-4xl" : "text-2xl sm:text-[1.7rem]")}>{service.name}</h3>
-        <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">{service.short}</p>
+        <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">{text}</p>
       </div>
     </Link>
   );
@@ -101,7 +100,7 @@ export function PillarsGrid() {
   );
 }
 
-export function CityGrid({ limit }: { limit?: number }) {
+export function CityGrid({ limit, homeNotes = false }: { limit?: number; homeNotes?: boolean }) {
   const list = limit ? cities.slice(0, limit) : cities;
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,7 +121,7 @@ export function CityGrid({ limit }: { limit?: number }) {
               </p>
               <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">Warehouses</p>
               <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
-              <p className="mt-1 text-sm text-white/70">{c.note}</p>
+              <p className="mt-1 text-sm text-white/70">{(homeNotes && c.homeNote) || c.note}</p>
             </div>
           </article>
         </Reveal>
@@ -131,31 +130,21 @@ export function CityGrid({ limit }: { limit?: number }) {
   );
 }
 
-/** Closing call-to-action band used at the bottom of content pages. */
-export function CtaBand({
-  title = "Ready to find — or fill — your next warehouse?",
-  text = "Talk to a ShedEx specialist today. Shortlists in days, support for the long run.",
-}: {
-  title?: string;
-  text?: string;
-}) {
+/** "Recommended services" chips linking to each service page. */
+export function RecommendedServices({ slugs }: { slugs: readonly ServiceSlug[] }) {
   return (
-    <section className="pb-24 sm:pb-32">
-      <Container>
-        <div className="grain relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-white sm:px-14 sm:py-20">
-          <Image src={images.ship} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-30" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/85 to-ink/40" aria-hidden />
-          <div className="max-w-2xl">
-            <h2 className="font-display text-[clamp(2rem,1.3rem+2.6vw,3.4rem)] leading-[1.05] tracking-tight text-balance">{title}</h2>
-            <p className="mt-5 text-white/70 sm:text-lg">{text}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact?type=find-space" variant="light">Find a warehouse</ButtonLink>
-              <ButtonLink href="/list-your-warehouse" variant="outline-light">List your space</ButtonLink>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <div className="mt-8 border-t border-line pt-6">
+      <p className="text-xs uppercase tracking-[0.18em] text-muted">Recommended services</p>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {slugs.map((slug) => (
+          <li key={slug}>
+            <Link href={`/services/${slug}`} className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm text-ink hover:border-copper hover:text-copper">
+              {services.find((s) => s.slug === slug)?.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

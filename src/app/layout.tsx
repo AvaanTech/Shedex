@@ -3,7 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { company } from "@/lib/content";
+import { company, headline } from "@/lib/content";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,11 +23,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://shedex.com"),
   title: {
-    default: "ShedEx — Warehousing Simplified, Services Amplified",
+    default: `ShedEx — ${headline.join(" ")}`,
     template: "%s · ShedEx",
   },
   description: company.description,
-  keywords: ["warehouse for rent", "warehousing India", "co-loading", "warehouse manpower", "CAPEX support", "list warehouse"],
+  keywords: ["warehouse for rent", "warehousing India", "warehouse distribution", "warehouse manpower", "CAPEX support", "list warehouse"],
   openGraph: {
     type: "website",
     siteName: "ShedEx",

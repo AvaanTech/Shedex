@@ -5,13 +5,12 @@
 
 export const company = {
   name: "ShedEx",
-  tagline: "Navigating warehouses, transforming supply dynamics.",
+  tagline: "Smarter warehousing. Stronger supply chains.",
   description:
-    "ShedEx is an AI-assisted warehousing platform giving real-time visibility of warehouse space across India — and the manpower, co-loading and CAPEX support to run it.",
-  // TODO: replace placeholders with real contact details before launch.
+    "ShedEx is an AI-assisted warehousing platform giving real-time visibility of warehouse space across India — and the manpower, distribution and CAPEX support to run it.",
   email: "info@shedex.com",
-  phone: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
+  phone: "+91 7751065809",
+  phoneHref: "tel:+917751065809",
   hours: "Mon – Sat, 9:30 AM – 7:00 PM IST",
   region: "Pan-India · 50+ cities",
   departmentEmails: {
@@ -44,121 +43,150 @@ export const images = {
   industrial: "/images/industrial.jpg",
 } as const;
 
-export type ServiceSlug =
-  | "warehouse-search"
-  | "manpower-support"
-  | "co-loading"
-  | "capex-support"
-  | "customized-solutions";
+/** Homepage hero + footer headline (two lines; the second is set in gold italic). */
+export const headline = ["Warehousing made simpler.", "Supply chains made stronger."] as const;
+
+export type ServiceSlug = "warehouse-search" | "distribution" | "manpower-support" | "capex-support";
 
 export interface Feature {
   title: string;
   text: string;
 }
 
+/**
+ * Marketing supplies different copy for the same service in each place it appears,
+ * so each surface has its own field.
+ */
 export interface Service {
   slug: ServiceSlug;
   name: string;
+  /** Homepage card + meta description. */
   short: string;
+  /** "Our other services" card at the foot of each service page. */
+  related: string;
+  /** /services overview row: paragraph, checklist and link label. */
+  overview: string;
+  highlights: string[];
+  exploreCta: string;
+  /** /services/[slug] page. */
   headline: string;
   summary: string;
-  icon: "search" | "users" | "boxes" | "forklift" | "sliders";
+  heroCta: string;
+  capabilitiesTitle: string;
+  /** Label above the enquiry form on the service page (the CAPEX doc differs from the rest). */
+  enquiryEyebrow: string;
+  icon: "search" | "users" | "boxes" | "forklift";
   image: string;
   features: Feature[];
   outcomes: string[];
   idealFor: string[];
 }
 
+/** Order set by marketing: Warehouse Search & Solutions → Distribution → Manpower Support → CAPEX Support. */
 export const services: Service[] = [
   {
     slug: "warehouse-search",
-    name: "Warehouse Search",
-    short: "Find the right space by location, size and infrastructure — with live availability.",
-    headline: "The right warehouse, shortlisted in days — not months.",
+    name: "Warehouse Search & Solutions",
+    short: "Find warehouse options that match your preferred location, size and infrastructure requirements.",
+    related: "Find the right warehouse by location, size and facilities, with live availability.",
+    overview:
+      "Share your preferred location, space requirements and infrastructure needs. ShedEx helps you find available warehouse spaces that match your business.",
+    highlights: ["Search by city or Pincode", "Filter by size", "Select the facilities you need", "View current availability"],
+    exploreCta: "Explore Warehouses",
+    headline: "Find the right warehouse, faster.",
     summary:
-      "Tell us where, how big and what infrastructure you need. Our platform and on-ground team surface verified, available warehouses that match — with real-time visibility on utilisation across 500+ pincodes.",
+      "Tell us your preferred location, space requirements and facility needs. Our platform and on-ground team identify verified, available warehouses that match, with real-time visibility into space availability across 500+ Pincodes.",
+    heroCta: "Explore Warehouse Search",
+    capabilitiesTitle: "Warehouse options tailored to your requirements.",
+    enquiryEyebrow: "Send an enquiry",
     icon: "search",
     image: images.aisle,
     features: [
-      { title: "Location-based availability", text: "Discover warehouses near your demand centres with real-time updates on space utilisation." },
-      { title: "Size specifications", text: "From compact storage units to large-format logistics parks — filter by exact capacity." },
-      { title: "Infrastructure filters", text: "Climate control, floor type, dock count, security and fire compliance — specified up front." },
-      { title: "Real-time availability", text: "Know what is genuinely open today, so you never chase spaces that are already let." },
+      { title: "Location-based availability", text: "Find warehouses near your demand centres, with real-time updates on available space." },
+      { title: "Infrastructure filters", text: "From compact storage units to large logistics parks, filter by the capacity you need." },
+      { title: "Space specifications", text: "Review temperature control, floor type, loading-dock capacity, security and fire-safety features before your site visit." },
+      { title: "Real-time availability", text: "View current warehouse availability and avoid pursuing spaces that have already been leased." },
     ],
-    outcomes: ["Verified listings only", "Site visits arranged for you", "Transparent rent benchmarks"],
-    idealFor: ["Manufacturers", "3PLs", "E-commerce & D2C brands", "Distributors"],
+    outcomes: ["Verified warehouse listings", "Site visits arranged for you", "Access transparent rental benchmarks"],
+    idealFor: ["Manufacturers", "Third-party logistics (3PL) providers", "E-commerce & D2C brands", "Distributors"],
+  },
+  {
+    slug: "distribution",
+    name: "Distribution",
+    short: "Access distribution support to improve warehouse utilisation and streamline transport operations.",
+    related: "Share warehouse space and resources with other businesses to improve utilisation and manage operating costs.",
+    overview:
+      "Distribution helps businesses share warehouse space and selected resources with compatible partners, without having to operate an entire warehouse independently.",
+    highlights: ["Share warehouse space", "Reduce transport costs", "Flexible terms", "Shared staff and equipment"],
+    exploreCta: "Explore Distribution",
+    headline: "Share warehouse space and make better use of available capacity.",
+    summary:
+      "Share available warehouse space and resources with other businesses to improve capacity utilisation and manage costs more efficiently.",
+    heroCta: "Explore Distribution",
+    capabilitiesTitle: "A flexible approach to warehouse capacity.",
+    enquiryEyebrow: "Send an enquiry",
+    icon: "boxes",
+    image: images.boxes,
+    features: [
+      { title: "Shared warehouse space", text: "Share warehouse space with other businesses and pay only for the space you need." },
+      { title: "Reduced logistics costs", text: "Reduce operating costs by sharing warehouse facilities and resources." },
+      { title: "Flexible contract options", text: "Choose short- or long-term shared-warehousing arrangements to suit your business needs." },
+      { title: "Shared resources", text: "Share equipment, staff and utilities with partner businesses to reduce operating costs." },
+    ],
+    outcomes: ["Pay only for the space you use", "Reduce operating costs", "Flexible contract options", "Scale your space as your business grows"],
+    idealFor: ["Start-ups & SMEs", "Brands expanding into new markets", "Businesses managing seasonal inventory"],
   },
   {
     slug: "manpower-support",
     name: "Manpower Support",
-    short: "Skilled, unskilled, temporary and supervisory staff for warehouse operations.",
-    headline: "A ready workforce that keeps your warehouse moving.",
+    short: "Access trained warehouse staff to support your day-to-day operations.",
+    related: "Access trained staff, warehouse associates, temporary workers and supervisors to support your warehouse operations.",
+    overview:
+      "Access trained personnel for warehouse operations, including logistics staff, inventory support and general labour, based on your business needs.",
+    highlights: ["Trained staff", "General helpers", "Short-term staff", "Supervisors"],
+    exploreCta: "Explore Manpower Support",
+    headline: "The workforce your warehouse needs to operate efficiently.",
     summary:
-      "Access a pool of 2,000+ trained people — from logistics staff and inventory managers to general labour — deployed on your timelines, including seasonal peaks.",
+      "Access skilled, general, temporary and supervisory staff to support day-to-day warehouse operations and changing workforce needs.",
+    heroCta: "Explore Manpower Support",
+    capabilitiesTitle: "Staffing solutions for your warehouse operations",
+    enquiryEyebrow: "Send an enquiry",
     icon: "users",
     image: images.floor,
     features: [
-      { title: "Skilled manpower", text: "Trained professionals for technical and specialised warehouse roles." },
-      { title: "Unskilled manpower", text: "General labour for packing, sorting, loading and unloading." },
-      { title: "Temporary staffing", text: "On-demand teams for short-term projects and festive-season surges." },
-      { title: "Supervisory manpower", text: "Experienced supervisors who oversee operations and keep workflows smooth." },
+      { title: "Skilled manpower", text: "Trained personnel for technical roles, including forklift operation and inventory control." },
+      { title: "General warehouse staff", text: "Staff for packing, sorting, loading and unloading." },
+      { title: "Temporary staffing", text: "Additional staff for short-term projects and seasonal demand." },
+      { title: "Supervisory staff", text: "Experienced supervisors to oversee teams and manage day-to-day warehouse operations." },
     ],
-    outcomes: ["Rapid deployment", "Vetted workforce", "Flexible contract terms"],
-    idealFor: ["High-volume fulfilment centres", "Seasonal businesses", "New warehouse launches"],
-  },
-  {
-    slug: "co-loading",
-    name: "Co-Loading",
-    short: "Share warehouse space and resources to cut costs and lift utilisation.",
-    headline: "Pay for the space you use. Share the rest.",
-    summary:
-      "Co-loading lets smaller businesses store goods without the overhead of a full warehouse — splitting space, equipment, staff and utilities with compatible partners.",
-    icon: "boxes",
-    image: images.boxes,
-    features: [
-      { title: "Shared storage", text: "Split warehouse space with other companies to optimise utilisation." },
-      { title: "Cost-effective logistics", text: "Lower operating expenses by sharing warehouse resources." },
-      { title: "Flexible arrangements", text: "Co-loading agreements shaped around your business cycles and timing." },
-      { title: "Resource pooling", text: "Share equipment, staff and utilities with co-loading partners to reduce costs further." },
-    ],
-    outcomes: ["Lower cost per pallet", "No long lock-ins", "Scale up or down quickly"],
-    idealFor: ["Start-ups & SMEs", "Brands testing new regions", "Seasonal inventory"],
+    outcomes: ["Rapid staff deployment", "Verified and trained workforce", "Flexible staffing options"],
+    idealFor: ["High-volume fulfilment centres", "Seasonal businesses", "New warehouse setup"],
   },
   {
     slug: "capex-support",
     name: "CAPEX Support",
-    short: "Flexible financing for equipment, IT, utilities and consumables.",
-    headline: "Upgrade your warehouse without locking up capital.",
-    summary:
-      "Flexible financing and leasing for infrastructure upgrades, equipment purchases and long-term improvements — with 150+ CAPEX installations delivered across our network.",
+    short: "Explore financing solutions for warehouse infrastructure, equipment and fit-outs.",
+    related: "Access flexible financing for equipment, IT infrastructure, utilities and essential supplies, reducing your upfront investment.",
+    overview:
+      "Explore financing and leasing options for warehouse infrastructure upgrades, equipment procurement and operational improvements.",
+    highlights: ["Procure warehouse equipment", "Material-handling equipment", "Power, lighting and essential utilities", "Everyday supplies"],
+    exploreCta: "Explore CAPEX Support",
+    headline: "Upgrade your warehouse with flexible CAPEX financing and leasing solutions.",
+    summary: "Explore financing and leasing options for warehouse infrastructure, equipment and long-term improvements.",
+    heroCta: "Explore CAPEX Support",
+    capabilitiesTitle: "Flexible CAPEX solutions for warehouse infrastructure and equipment.",
+    enquiryEyebrow: "Start your search",
     icon: "forklift",
     image: images.forklift,
     features: [
-      { title: "IT-related equipment", text: "Software and hardware for inventory management, task automation and condition monitoring." },
-      { title: "Material handling equipment", text: "Rent or lease forklifts, cranes and other essential MHE." },
-      { title: "Utility solutions", text: "Energy-efficient lighting and HVAC systems designed for warehouses." },
-      { title: "Consumables", text: "Sourcing of pallets, packaging and safety equipment." },
+      { title: "IT equipment and systems", text: "Access essential IT equipment and systems while managing upfront costs." },
+      { title: "Growing small and medium-sized businesses", text: "Set up or expand your warehouse while preserving working capital." },
+      { title: "New warehouse launches", text: "Setting up a new warehouse? Access the essential equipment and systems you need to get started." },
+      { title: "Equipment and technology", text: "Access barcode scanners, computers and hand pallet trucks through flexible financing." },
     ],
-    outcomes: ["Preserve working capital", "Faster go-live", "Predictable monthly costs"],
-    idealFor: ["Growing operators", "Landlords upgrading assets", "Automation projects"],
-  },
-  {
-    slug: "customized-solutions",
-    name: "Customized Solutions",
-    short: "Built-to-suit warehousing and service bundles for unique requirements.",
-    headline: "When off-the-shelf won’t do, we build around you.",
-    summary:
-      "Special compliance, unusual footprints, multi-city roll-outs or a bundle of space, people and equipment — raise a custom request and our experts design the solution end to end.",
-    icon: "sliders",
-    image: images.engineer,
-    features: [
-      { title: "Requirement discovery", text: "A specialist maps your volumes, SKUs, compliance and growth plans." },
-      { title: "Multi-city roll-outs", text: "Coordinated space and staffing across several cities at once." },
-      { title: "Bundled services", text: "Space, manpower, co-loading and CAPEX combined under one plan." },
-      { title: "Dedicated account lead", text: "One point of contact from shortlist through to operations." },
-    ],
-    outcomes: ["One partner, one plan", "Expert-led shortlists", "Built for scale"],
-    idealFor: ["Enterprises", "Network expansions", "Specialised storage"],
+    outcomes: ["Avoid large upfront investments", "Get your warehouse operational sooner", "Predictable monthly payments"],
+    // Written in black (no highlight) in both versions of the doc; applied as given.
+    idealFor: ["Small scale Industries", "B2B Operators", "Landlords Assets"],
   },
 ];
 
@@ -166,36 +194,49 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 
 export interface Audience {
   id: string;
+  /** Homepage "Who we serve" tab label. */
   label: string;
+  /** Solutions page copy; also the homepage tab unless a `home*` override is set. */
   title: string;
   text: string;
+  /** Homepage tab copy, where marketing wrote different lines from the Solutions page. */
+  homeTitle?: string;
+  homeText?: string;
   benefits: string[];
   image: string;
   cta: { label: string; href: string };
+  /** "Recommended services" chips (Solutions page and homepage landlord section). */
+  recommended?: ServiceSlug[];
 }
 
 export const audiences: Audience[] = [
   {
     id: "b2b",
-    label: "B2B · Transport partners",
-    title: "Expansive space for enterprise logistics",
-    text: "For large enterprises and manufacturers, ShedEx offers expansive, custom-tailored warehouse solutions for bulk storage — raw materials or finished goods — built to meet the high demands of B2B operations.",
-    benefits: ["Bulk storage capacity", "Industrial-grade infrastructure", "Scalable as you grow"],
+    label: "B2B · Corporate and Logistics companies",
+    title: "Warehouse space built for enterprise operations",
+    text: "For large businesses and manufacturers, ShedEx offers spacious warehouses for bulk storage, from raw materials to finished goods. Our facilities are designed to accommodate high volumes and the demands of B2B operations.",
+    homeTitle: "Warehouse space for growing businesses",
+    homeText:
+      "Enterprises and manufacturers can explore warehouse options for bulk storage and daily operations, with infrastructure and support suited to their requirements.",
+    benefits: ["Space for high-volume storage", "Infrastructure built for demanding operations", "Flexible space as your business grows"],
     image: images.port,
     cta: { label: "Discuss B2B requirements", href: "/contact?type=find-space" },
+    recommended: ["warehouse-search", "manpower-support", "capex-support"],
   },
   {
     id: "b2c",
-    label: "B2C · Fleet owners",
-    title: "Flexible hubs close to your customers",
-    text: "For businesses serving consumers directly, ShedEx provides a wide range of warehousing options with advanced search, giving you the flexibility to position stock where demand is.",
-    benefits: ["Personalised storage", "Comprehensive services", "Real-time visibility"],
+    label: "B2C · Businesses across industries",
+    title: "Warehouses closer to your customers",
+    text: "If you sell directly to customers, ShedEx helps you find warehouses in locations close to demand. Search by location, store inventory closer to your buyers and support faster deliveries.",
+    benefits: ["Storage space tailored to your inventory", "Storage, staffing and distribution support in one place", "Stay informed about your inventory"],
     image: images.truck,
     cta: { label: "Find B2C space", href: "/contact?type=find-space" },
+    recommended: ["warehouse-search", "distribution", "manpower-support"],
   },
   {
+    // Homepage tab only: the Solutions doc removed this section.
     id: "d2c",
-    label: "D2C · Logistics entrepreneurs",
+    label: "D2C · Logistics service providers",
     title: "Fulfilment-ready space for fast-growing brands",
     text: "For D2C brands, ShedEx provides fulfilment-ready warehouses designed for the speed and variability of online businesses.",
     benefits: ["Fast-paced warehousing", "Flexible & customisable", "Real-time insights"],
@@ -204,12 +245,14 @@ export const audiences: Audience[] = [
   },
   {
     id: "landlords",
-    label: "Landlords · Space owners",
-    title: "Fill your warehouse with verified tenants",
-    text: "List your warehouse on ShedEx to reach verified businesses and boost occupancy with zero hassle — free for the first three months.",
-    benefits: ["Free listing for 3 months", "Wide network exposure", "Dedicated landlord support"],
+    label: "Landlords and warehouse owners",
+    // Moved from the Solutions page to the homepage; the homepage tab shows the same copy.
+    title: "Find the right tenants for your warehouse.",
+    text: "List your warehouse on ShedEx to connect with businesses looking for space. Enjoy free listing for the first three months, with support from our team at every step.",
+    benefits: ["Free listing for the first 3 months", "Reach 300+ businesses", "Dedicated account manager"],
     image: images.roofAerial,
-    cta: { label: "List your warehouse", href: "/list-your-warehouse" },
+    cta: { label: "List Your Warehouse", href: "/list-your-warehouse" },
+    recommended: ["capex-support", "manpower-support"],
   },
 ];
 
@@ -219,66 +262,112 @@ export const metrics = [
   { value: 500, suffix: "+", label: "Pincodes served" },
   { value: 98, suffix: "%", label: "Customer satisfaction" },
   { value: 2000, suffix: "+", label: "Manpower strength" },
-  { value: 150, suffix: "+", label: "CAPEX installations" },
+  { value: 150, suffix: "+", label: "Distribution installations" },
   { value: 300, suffix: "+", label: "Clients served" },
 ] as const;
 
 export interface City {
   name: string;
+  /** TODO(marketing): counts flagged "to confirm" in the Network doc. */
   warehouses: number;
+  /** Network page copy. */
   note: string;
+  /** Homepage copy (marketing wrote different lines for the same city there). */
+  homeNote?: string;
   image: string;
 }
 
 export const cities: City[] = [
-  { name: "Mumbai", warehouses: 1200, note: "India’s financial capital with a thriving logistics sector.", image: "/images/city-mumbai.jpg" },
-  { name: "Delhi NCR", warehouses: 800, note: "The capital region — a vital hub for trade and commerce.", image: "/images/city-delhi.jpg" },
-  { name: "Kolkata", warehouses: 800, note: "Gateway to the eastern states and beyond.", image: "/images/city-kolkata.jpg" },
-  { name: "Bangalore", warehouses: 600, note: "India’s tech and start-up capital.", image: "/images/city-bangalore.jpg" },
-  { name: "Chennai", warehouses: 550, note: "Strategically located near a major port.", image: "/images/city-chennai.jpg" },
-  { name: "Pune", warehouses: 550, note: "A fast-rising manufacturing and IT hub.", image: "/images/industrial.jpg" },
+  {
+    name: "Mumbai",
+    warehouses: 1200,
+    note: "A major commercial hub with an established logistics network.",
+    homeNote: "A major commercial centre with an established logistics network",
+    image: "/images/city-mumbai.jpg",
+  },
+  {
+    name: "Delhi NCR",
+    warehouses: 800,
+    note: "A major business hub with strong road and rail connectivity.",
+    homeNote: "A major logistics market in northern India, with strong road and rail connectivity",
+    image: "/images/city-delhi.jpg",
+  },
+  {
+    name: "Kolkata",
+    warehouses: 800,
+    note: "A key trade gateway to eastern and northeastern India.",
+    image: "/images/city-kolkata.jpg",
+  },
+  { name: "Bengaluru", warehouses: 600, note: "A growing hub for e-commerce, retail and technology.", image: "/images/city-bangalore.jpg" },
+  { name: "Chennai", warehouses: 550, note: "A major port city with a strong automotive and industrial base.", image: "/images/city-chennai.jpg" },
+  { name: "Pune", warehouses: 550, note: "A leading manufacturing hub with access to Mumbai’s ports.", image: "/images/industrial.jpg" },
+];
+
+/** Network page: cities added by marketing without warehouse counts or photos. */
+export const moreCities = [
+  { name: "Hosur", note: "An industrial hub near Bengaluru, known for automotive and electronics manufacturing." },
+  { name: "Hubli", note: "A key trade centre in North Karnataka along the Bengaluru–Pune corridor." },
+  { name: "Bhubaneswar", note: "Odisha’s capital, with access to Paradip Port and eastern markets." },
+  { name: "Hyderabad", note: "A major South Indian hub for pharmaceuticals and distribution." },
+  { name: "Lucknow", note: "Uttar Pradesh’s capital and a growing consumer market." },
+  { name: "Jaipur", note: "A key trade centre along the Delhi–Mumbai corridor." },
+];
+
+/** Homepage city line, in marketing's order. */
+export const homeCityList = [
+  "Hyderabad", "Bengaluru", "Chennai", "Delhi NCR", "Lucknow", "Kolkata", "Jaipur", "Mumbai", "Hosur", "Bhubaneswar", "Hubballi",
 ];
 
 export const pillars = [
-  { title: "Seamless process", icon: "workflow", points: ["Simple search tools", "Effortless booking", "Quick onboarding", "Transparent pricing"] },
-  { title: "Reliable support", icon: "headset", points: ["24/7 customer assistance", "Technical support", "Issue resolution", "Personalised help"] },
-  { title: "Nationwide network", icon: "map", points: ["50+ cities covered", "Urban & rural spaces", "Diverse options", "Expansion opportunities"] },
-  { title: "Empowerment", icon: "trending", points: ["Maximise revenue", "Boost efficiency", "Data-driven insights", "Flexible solutions"] },
+  {
+    title: "A seamless process",
+    icon: "workflow",
+    points: ["Easy-to-use warehouse search", "Hassle-free booking process", "Quick onboarding", "Transparent pricing"],
+  },
+  {
+    title: "Reliable, responsive support",
+    icon: "headset",
+    points: ["24/7 customer assistance", "Technical assistance", "Timely issue resolution", "Personalised guidance"],
+  },
+  {
+    title: "A nationwide network",
+    icon: "map",
+    points: ["Coverage across 50+ cities", "Warehouse options in urban and rural locations", "A range of storage options", "Support for business expansion"],
+  },
+  {
+    title: "Business growth and enablement",
+    icon: "trending",
+    points: ["Maximise revenue potential", "Improve operational efficiency", "Data-driven insights", "Flexible business solutions"],
+  },
 ] as const;
 
+/** Step numbers are drawn by the component, so the "1." prefixes from the doc are left out. */
 export const processSteps = [
-  { title: "Share your requirement", text: "Location, size, infrastructure and timelines — a two-minute form or a quick call." },
-  { title: "Get a verified shortlist", text: "We match you with available, inspected spaces and transparent rent benchmarks." },
-  { title: "Visit & negotiate", text: "We arrange site visits and support you through terms with the landlord." },
-  { title: "Move in, fully supported", text: "Add manpower, co-loading or CAPEX support as your operation goes live." },
+  { title: "Tell us what you need.", text: "Share your location, space, infrastructure and timeline requirements in a simple two-minute form or over a quick call." },
+  { title: "Review your verified shortlist.", text: "We shortlist available, inspected warehouses and provide clear rental benchmarks." },
+  { title: "Visit the shortlisted warehouses and finalise the terms.", text: "We’ll arrange site visits and support you as you finalise the terms with the warehouse owner." },
+  { title: "Move in with the support you need.", text: "Access additional manpower, distribution and CAPEX support as your operations get underway." },
 ];
 
 export const landlordBenefits = [
-  { title: "Simple listing process", text: "Create your listing in minutes. Zero listing fees for the first three months.", icon: "clipboard" },
-  { title: "Wide network exposure", text: "Put your space in front of 300+ active businesses searching across India.", icon: "radar" },
-  { title: "Dedicated landlord support", text: "A relationship manager handles enquiries, visits and paperwork with you.", icon: "handshake" },
-  { title: "Occupancy focus", text: "Pricing insight and demand data to keep your warehouse let, not idle.", icon: "chart" },
+  {
+    title: "List your space with ease",
+    text: "Share your warehouse details, and our team will review your listing before making it visible to businesses searching for space.",
+    icon: "clipboard",
+  },
+  { title: "Reach businesses across India", text: "Showcase your warehouse to businesses searching for space across India.", icon: "radar" },
+  { title: "Support at every step", text: "Your dedicated relationship manager helps coordinate enquiries, site visits and paperwork.", icon: "handshake" },
+  {
+    title: "Make the most of your warehouse space",
+    text: "Get local pricing insights and demand information to help you attract tenants and rent out your space sooner.",
+    icon: "chart",
+  },
 ] as const;
 
-export const plans = [
-  { name: "Monthly", price: "₹499", period: "per month", note: "Try Premium with no commitment.", highlight: false },
-  { name: "Half-yearly", price: "₹2,999", period: "for 6 months", note: "Save ₹995 compared to monthly.", highlight: true },
-  { name: "Annual", price: "₹5,999", period: "for 12 months", note: "Save ₹4,000 — best value.", highlight: false },
-] as const;
-
-export const premiumFeatures = [
-  "Priority placement at the top of search results",
-  "Discounts on warehouse rentals and CAPEX on rent",
-  "Dedicated support for quick, expert assistance",
-  "Custom reports on warehouse trends and insights",
-];
-
+/** TODO(marketing): no photos supplied; tiles show initials until real headshots arrive. */
 export const leadership = [
-  { name: "Rajesh Sharma", role: "Chief Executive Officer", image: "/team/ceo.jpg" },
-  { name: "Anita Desai", role: "Chief Operating Officer", image: "/team/2.jpg" },
-  { name: "Vikram Patel", role: "Chief Technology Officer", image: "/team/3.jpg" },
-  { name: "Rahul Gupta", role: "Director, Logistics & Operations", image: "/team/4.jpg" },
-  { name: "Sanjay Roy", role: "Marketing & Communications Manager", image: "/team/5.jpg" },
+  { name: "Aditya Swain", role: "Founder · Head of Operations" },
+  { name: "Bablu Tiwari", role: "Chief Operating Officer" },
 ];
 
 export const expertise = [
@@ -288,14 +377,6 @@ export const expertise = [
   { title: "Property professionals", text: "Experts in what makes a warehouse rental succeed.", icon: "building" },
 ] as const;
 
-export const careerPerks = [
-  "Innovative work culture",
-  "Endless growth opportunities",
-  "Collaborative environment",
-  "Diverse roles & flexible career paths",
-  "Mentorship & professional development",
-];
-
 export interface Faq {
   q: string;
   a: string;
@@ -303,13 +384,15 @@ export interface Faq {
 }
 
 export const faqs: Faq[] = [
-  { category: "Getting started", q: "How do I find a warehouse through ShedEx?", a: "Share your requirement — city or pincode, size, budget, floor type and dock count — through our enquiry form or by phone. Our team shortlists verified, available spaces and arranges site visits." },
-  { category: "Getting started", q: "Can I customise my search to fit specific needs?", a: "Yes. Raise a customised request and our experts will shortlist options that match your infrastructure, compliance and timeline needs." },
-  { category: "Getting started", q: "Can I rent a warehouse for short-term storage?", a: "Yes. Many spaces offer flexible lease terms, and co-loading is ideal for short or seasonal storage." },
-  { category: "Getting started", q: "How can I get expert support?", a: "Use the contact form or call our support team. Every enquiry is assigned to a specialist who stays with you until you’re operational." },
-  { category: "Listing your space", q: "How do I list my warehouse on ShedEx?", a: "Submit your property details through the ‘List your warehouse’ form. Our team verifies the space, helps with photos and publishes your listing." },
+  // TODO(marketing): Aditya to supply the final FAQ. Questions 1–5 reworded per the Homepage doc;
+  // answers only changed where they named Co-Loading / Customised Solutions.
+  { category: "Getting started", q: "How do I find warehouse space on ShedEx?", a: "Share your requirement — city or pincode, size, budget, floor type and dock count — through our enquiry form or by phone. Our team shortlists verified, available spaces and arranges site visits." },
+  { category: "Getting started", q: "Can I filter warehouse spaces based on my requirements?", a: "Yes. Raise a customised request and our experts will shortlist options that match your infrastructure, compliance and timeline needs." },
+  { category: "Getting started", q: "Are short-term warehouse options available?", a: "Yes. Many spaces offer flexible lease terms, and distribution is ideal for short or seasonal storage." },
+  { category: "Getting started", q: "What support does ShedEx provide throughout the process?", a: "Use the contact form or call our support team. Every enquiry is assigned to a specialist who stays with you until you’re operational." },
+  { category: "Listing your space", q: "How can I list my warehouse on ShedEx?", a: "Submit your property details through the ‘List your warehouse’ form. Our team verifies the space, helps with photos and publishes your listing." },
   { category: "Listing your space", q: "Is there a fee to list my warehouse?", a: "Listing is free for the first three months. Premium plans add priority placement, analytics and dedicated support." },
-  { category: "Services", q: "Are additional services available with rentals?", a: "Yes — manpower support, co-loading, CAPEX support and fully customised solutions can be added to any rental." },
+  { category: "Services", q: "Are additional services available with rentals?", a: "Yes — manpower support, distribution and CAPEX support can be added to any rental." },
   { category: "Services", q: "What kind of manpower can ShedEx provide?", a: "Skilled, unskilled, temporary and supervisory staff — from inventory managers to packing and loading crews." },
   { category: "Trust & payments", q: "Are all warehouses on ShedEx verified?", a: "Listings are reviewed for infrastructure, ventilation, lighting and security. We still recommend independently confirming details before signing." },
   { category: "Trust & payments", q: "How are payments handled?", a: "Rent is agreed directly between tenant and landlord. ShedEx plan payments are processed securely online." },
@@ -320,10 +403,9 @@ export const faqs: Faq[] = [
 export const enquiryTypes = [
   { value: "find-space", label: "Find a warehouse" },
   { value: "list-space", label: "List my warehouse" },
+  { value: "distribution", label: "Distribution" },
   { value: "manpower", label: "Manpower support" },
-  { value: "co-loading", label: "Co-loading" },
   { value: "capex", label: "CAPEX support" },
-  { value: "custom", label: "Customised solution" },
   { value: "partnership", label: "Partnership" },
   { value: "careers", label: "Careers" },
   { value: "media", label: "Media enquiry" },
@@ -332,18 +414,55 @@ export const enquiryTypes = [
 
 export const serviceToEnquiry: Record<ServiceSlug, (typeof enquiryTypes)[number]["value"]> = {
   "warehouse-search": "find-space",
+  distribution: "distribution",
   "manpower-support": "manpower",
-  "co-loading": "co-loading",
   "capex-support": "capex",
-  "customized-solutions": "custom",
 };
 
-export const contactTopics = [
-  { title: "Support", text: "Questions about a search, a listing or a service? Our support team is a message away.", type: "other", icon: "lifebuoy" },
-  { title: "Partnerships", text: "Joint ventures, strategic alliances and channel partnerships that transform warehousing.", type: "partnership", icon: "handshake" },
-  { title: "Careers", text: "Internships, full-time and project roles in a fast-growing logistics-tech team.", type: "careers", icon: "briefcase" },
-  { title: "Media", text: "Press kits, interviews and insights into our mission and latest developments.", type: "media", icon: "newspaper" },
-] as const;
+export interface FormCopy {
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  type: string;
+  city: string;
+  area: string;
+  message: string;
+  /** Sentence before the Privacy Policy link; the link and a full stop follow. */
+  consent: string;
+  note: string;
+  submit: string;
+}
+
+/** Marketing wrote two label sets: one for service pages, one for Get in Touch (and the landlord page, "same as Get in Touch"). */
+export const formCopy: Record<"general" | "service", FormCopy> = {
+  general: {
+    name: "Your name",
+    company: "Company Name",
+    email: "Email",
+    phone: "Phone Number",
+    type: "What do you need?",
+    city: "City or PIN code",
+    area: "Space needed (sq. ft.)",
+    message: "Tell us more",
+    consent: "I agree that ShedEx can contact me about this enquiry. I have read the",
+    note: "We reply within 24 hours. We never send spam.",
+    submit: "Submit Enquiry",
+  },
+  service: {
+    name: "Full name",
+    company: "Company name",
+    email: "Work email",
+    phone: "Mobile number",
+    type: "What service do you need?",
+    city: "City or Pincode",
+    area: "Required space (sq. ft.)",
+    message: "Tell us more",
+    consent: "I agree to be contacted by ShedEx regarding this enquiry and confirm that I have read the",
+    note: "We will respond within 24 hours. No spam.",
+    submit: "Submit enquiry",
+  },
+};
 
 export const nav = [
   { label: "Services", href: "/services" },

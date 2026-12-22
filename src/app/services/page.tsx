@@ -3,24 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { images, services } from "@/lib/content";
-import { CtaBand, ProcessSteps } from "@/components/blocks";
 import { icons } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Warehouse search, manpower support, co-loading, CAPEX support and customised warehousing solutions across India.",
+  description: "Warehouse search and solutions, distribution, manpower support and CAPEX support across India.",
 };
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
-        title={<>Five services. <span className="italic text-gold">One warehousing partner.</span></>}
-        intro="Whether you’re searching for space, scaling a workforce or upgrading equipment, ShedEx brings it together — so you deal with one team, not five vendors."
+        title={<>Four services. <span className="italic text-gold">One warehousing partner.</span></>}
+        intro="From warehouse discovery to operational support, ShedEx brings essential warehousing services together on one platform."
         image={images.portAerial}
         crumbs={[{ label: "Services" }]}
       >
@@ -30,7 +28,7 @@ export default function ServicesPage() {
       {/* Quick index */}
       <section className="border-b border-line bg-white">
         <Container>
-          <ul className="grid divide-y divide-line sm:grid-cols-5 sm:divide-x sm:divide-y-0">
+          <ul className="grid divide-y divide-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {services.map((s) => {
               const Icon = icons[s.icon];
               return (
@@ -67,16 +65,16 @@ export default function ServicesPage() {
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <h2 className="mt-6 font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">{s.name}</h2>
-                  <p className="mt-5 text-lg leading-relaxed text-muted">{s.summary}</p>
+                  <p className="mt-5 text-lg leading-relaxed text-muted">{s.overview}</p>
                   <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                    {s.features.map((f) => (
-                      <li key={f.title} className="flex items-start gap-3 text-sm font-medium text-ink">
-                        <Check className="mt-0.5 size-4 shrink-0 text-copper" aria-hidden /> {f.title}
+                    {s.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3 text-sm font-medium text-ink">
+                        <Check className="mt-0.5 size-4 shrink-0 text-copper" aria-hidden /> {h}
                       </li>
                     ))}
                   </ul>
                   <Link href={`/services/${s.slug}`} className="group mt-10 inline-flex items-center gap-2 font-semibold text-ink hover:text-copper">
-                    Explore {s.name}
+                    {s.exploreCta}
                     <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                   </Link>
                 </Reveal>
@@ -85,17 +83,6 @@ export default function ServicesPage() {
           })}
         </Container>
       </section>
-
-      <section className="pb-24 sm:pb-32">
-        <Container>
-          <SectionHeading eyebrow="How we engage" title="A simple process, whichever service you start with." />
-          <Reveal className="mt-14">
-            <ProcessSteps />
-          </Reveal>
-        </Container>
-      </section>
-
-      <CtaBand title="Not sure which service fits?" text="Describe your challenge — we’ll recommend the right mix of space, people and equipment." />
     </>
   );
 }

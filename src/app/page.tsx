@@ -1,16 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Building, PackageSearch, Quote, ShieldCheck } from "lucide-react";
-import { audiences, faqs, images, metrics, services } from "@/lib/content";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Building,
+  Cctv,
+  Check,
+  Flame,
+  Lightbulb,
+  PackageSearch,
+  ParkingSquare,
+  ShieldCheck,
+  Truck,
+  Wind,
+} from "lucide-react";
+import { audiences, faqs, headline, homeCityList, images, metrics, services } from "@/lib/content";
 import { AudienceTabs } from "@/components/audience-tabs";
-import { CityGrid, MetricsBand, PillarsGrid, ProcessSteps, ServiceCard } from "@/components/blocks";
+import { CityGrid, MetricsBand, PillarsGrid, ProcessSteps, RecommendedServices, ServiceCard } from "@/components/blocks";
 import { CountUp } from "@/components/count-up";
 import { EnquirySection } from "@/components/enquiry-section";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 
-const sectors = ["Manufacturing", "FMCG", "E-commerce", "Pharma", "Automotive", "Retail", "3PL", "Electronics", "Agri & Food", "Textiles"];
+/** Homepage tabs use the homepage copy where marketing wrote one; otherwise the Solutions copy. */
+const homeAudiences = audiences.map((a) => ({ ...a, title: a.homeTitle ?? a.title, text: a.homeText ?? a.text }));
+const landlords = audiences.find((a) => a.id === "landlords")!;
+
+/** Moved here from the Solutions page. */
+const standards = [
+  { icon: Wind, title: "Proper ventilation" },
+  { icon: Lightbulb, title: "Bright, well light spaces" },
+  { icon: Cctv, title: "24x7 CCTV surveillance and access control" },
+  { icon: Flame, title: "Fire alarm & sprinklers" },
+  { icon: Truck, title: "Truck-accessible loading docks" },
+  { icon: ParkingSquare, title: "Parking on site" },
+];
 
 function Hero() {
   return (
@@ -21,19 +46,18 @@ function Hero() {
 
       <Container className="grid items-end gap-12 lg:grid-cols-[1.4fr_0.6fr]">
         <Reveal>
-          <Eyebrow tone="light">India’s warehousing platform</Eyebrow>
-          <h1 className="mt-6 font-display text-[clamp(2.9rem,1.2rem+6.4vw,7rem)] leading-[0.95] tracking-[-0.025em] text-balance">
-            Warehousing, simplified.
+          <Eyebrow tone="light">One connected platform for warehousing in India</Eyebrow>
+          <h1 className="mt-6 font-display text-[clamp(2.6rem,1.1rem+5vw,5.75rem)] leading-[0.95] tracking-[-0.025em] text-balance">
+            {headline[0]}
             <br />
-            <span className="italic text-gold">Services, amplified.</span>
+            <span className="italic text-gold">{headline[1]}</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Real-time visibility of warehouse space across 50+ cities — and the manpower, co-loading and CAPEX support to run it. One
-            platform for businesses that need space and owners who have it.
+            Find warehouse space and access manpower and distribution support on one connected platform
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/contact?type=find-space" variant="light">Find a warehouse</ButtonLink>
-            <ButtonLink href="/list-your-warehouse" variant="outline-light">List your space</ButtonLink>
+            <ButtonLink href="/contact?type=find-space" variant="light">Find warehouse space</ButtonLink>
+            <ButtonLink href="/list-your-warehouse" variant="outline-light">List your warehouse</ButtonLink>
           </div>
         </Reveal>
 
@@ -61,38 +85,24 @@ function Hero() {
   );
 }
 
-function SectorMarquee() {
-  return (
-    <div className="overflow-hidden border-b border-line bg-sand/60 py-5" aria-label="Sectors we support">
-      <div className="flex w-max animate-marquee gap-12 pr-12">
-        {[...sectors, ...sectors].map((s, i) => (
-          <span key={i} aria-hidden={i >= sectors.length} className="flex items-center gap-12 whitespace-nowrap font-display text-xl text-ink/60">
-            {s} <span className="size-1.5 rounded-full bg-copper" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function TwoPaths() {
   const paths = [
     {
       icon: PackageSearch,
       kicker: "For businesses",
-      title: "Need space?",
-      text: "Tell us your city, size and infrastructure needs. Get a verified shortlist, site visits arranged, and services ready to plug in.",
+      title: "Looking for warehouse space?",
+      text: "Explore verified warehouse options, schedule site visits and access the operational support your business needs.",
       href: "/contact?type=find-space",
-      cta: "Find a warehouse",
+      cta: "Find Warehouse Space",
       image: images.floor,
     },
     {
       icon: Building,
-      kicker: "For owners",
-      title: "Have space?",
-      text: "List your warehouse free for three months and reach 300+ active businesses. A dedicated manager handles the rest.",
+      kicker: "For warehouse owners",
+      title: "Have a warehouse to lease?",
+      text: "List your warehouse to reach businesses looking for space. Our team will guide you through every step of the listing process.",
       href: "/list-your-warehouse",
-      cta: "List your warehouse",
+      cta: "List Your Warehouse",
       image: images.roofAerial,
     },
   ];
@@ -100,8 +110,8 @@ function TwoPaths() {
     <section className="py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Two sides, one platform"
-          title={<>Bridging the gap between those who <span className="italic text-copper">need</span> storage and those who <span className="italic text-copper">offer</span> it.</>}
+          eyebrow="Built for both sides of warehousing"
+          title={<>Connecting businesses <span className="italic text-copper">seeking</span> warehouse space with owners who have space <span className="italic text-copper">available</span>.</>}
         />
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
           {paths.map((p, i) => (
@@ -136,15 +146,15 @@ function ServicesBento() {
       <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="What we do"
-            title="Everything a warehouse needs, under one roof."
-            intro="Find the space, staff it, share it, equip it — or let us design something entirely around you."
+            eyebrow="What we offer"
+            title="Warehouse space and essential operational support, all in one place."
+            intro="Find warehouse space and access the operational support you need, including manpower, distribution and CAPEX support."
           />
           <ButtonLink href="/services" variant="ghost" className="shrink-0">All services</ButtonLink>
         </div>
-        <div className="mt-14 grid gap-5 lg:grid-cols-6">
+        <div className="mt-14 grid gap-5 lg:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 3) * 0.08} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+            <Reveal key={s.slug} delay={(i % 2) * 0.08}>
               <ServiceCard service={s} index={i} large={i < 2} />
             </Reveal>
           ))}
@@ -158,7 +168,7 @@ function HowItWorks() {
   return (
     <section className="pb-24 sm:pb-32">
       <Container>
-        <SectionHeading eyebrow="How it works" title="From requirement to move-in, in four steps." />
+        <SectionHeading eyebrow="How it works" title="From requirement to move-in, made simple." />
         <Reveal className="mt-14">
           <ProcessSteps />
         </Reveal>
@@ -175,11 +185,11 @@ function WhoWeServe() {
         <SectionHeading
           tone="light"
           eyebrow="Who we serve"
-          title="Built for every link in the supply chain."
-          intro="Every warehouse on ShedEx meets high standards for infrastructure — ventilation, lighting and security — whoever you are."
+          title="Warehouse solutions for every link in the supply chain."
+          intro="Warehouses listed on ShedEx are assessed for essential infrastructure features, including ventilation, lighting and security."
         />
         <div className="mt-14">
-          <AudienceTabs items={audiences} />
+          <AudienceTabs items={homeAudiences} />
         </div>
       </Container>
     </section>
@@ -207,14 +217,15 @@ function NetworkTeaser() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Our network"
-            title="Where India moves, we’re already there."
-            intro="Strong presence in the country’s key logistics corridors — and growing across 50+ cities and 500+ pincodes."
+            title="Explore warehouse options across India’s key logistics markets."
+            intro="Explore warehouse options across 50+ cities and 500+ PIN codes."
           />
           <ButtonLink href="/network" variant="ghost" className="shrink-0">Explore the network</ButtonLink>
         </div>
         <div className="mt-14">
-          <CityGrid limit={3} />
+          <CityGrid limit={3} homeNotes />
         </div>
+        <p className="mt-8 text-sm leading-relaxed text-muted">{homeCityList.join(" / ")}</p>
       </Container>
     </section>
   );
@@ -224,7 +235,7 @@ function WhyShedex() {
   return (
     <section className="bg-sand/50 py-24 sm:py-32">
       <Container>
-        <SectionHeading align="center" eyebrow="Why ShedEx" title="Four promises we keep, every time." />
+        <SectionHeading align="center" eyebrow="Why choose ShedEx" title="Why businesses choose ShedEx" />
         <div className="mt-14">
           <PillarsGrid />
         </div>
@@ -233,31 +244,58 @@ function WhyShedex() {
   );
 }
 
-function FounderNote() {
+/** Landlord block moved here from the Solutions page. */
+function ForOwners() {
   return (
     <section className="py-24 sm:py-32">
-      <Container>
+      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <figure className="grid items-center gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem]">
-              <Image src="/team/ceo.jpg" alt="Rajesh Sharma, CEO of ShedEx" fill sizes="(min-width: 1024px) 30vw, 90vw" className="object-cover" />
-            </div>
-            <div>
-              <Quote className="size-12 text-copper" aria-hidden />
-              <blockquote className="mt-6 font-display text-[clamp(1.6rem,1.1rem+1.8vw,2.6rem)] leading-snug tracking-tight text-ink text-balance">
-                Our mission is simple but powerful — to transform the warehousing landscape by bridging the gap between those who need storage
-                and those who offer it.
-              </blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span className="h-px w-10 bg-copper" aria-hidden />
-                <span>
-                  <span className="block font-semibold text-ink">Rajesh Sharma</span>
-                  <span className="text-sm text-muted">Chief Executive Officer, ShedEx</span>
+          <Eyebrow>For warehouse owners</Eyebrow>
+          <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">{landlords.title}</h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{landlords.text}</p>
+          <ul className="mt-8 space-y-3">
+            {landlords.benefits.map((b) => (
+              <li key={b} className="flex items-center gap-3 font-medium text-ink">
+                <span className="grid size-6 place-items-center rounded-full bg-sand text-copper">
+                  <Check className="size-3.5" aria-hidden />
                 </span>
-              </figcaption>
-            </div>
-          </figure>
+                {b}
+              </li>
+            ))}
+          </ul>
+          {landlords.recommended && <RecommendedServices slugs={landlords.recommended} />}
+          <ButtonLink href={landlords.cta.href} className="mt-10">{landlords.cta.label}</ButtonLink>
         </Reveal>
+        <Reveal delay={0.1}>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+            <Image src={landlords.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
+/** "The ShedEx standard", moved here from the Solutions page. */
+function ShedexStandard() {
+  return (
+    <section className="grain relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+      <div className="blueprint absolute inset-0" aria-hidden />
+      <Container className="relative">
+        <SectionHeading
+          tone="light"
+          eyebrow="The ShedEx standard"
+          title="Every warehouse is checked before it is listed."
+          intro="Whether you're looking for space or listing yours, every warehouse on ShedEx must have these basics in place for safety and smooth daily work."
+        />
+        <ul className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {standards.map(({ icon: Icon, title }) => (
+            <li key={title} className="flex items-center gap-4 bg-ink p-7">
+              <Icon className="size-6 text-gold" aria-hidden />
+              <span className="text-lg">{title}</span>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -268,9 +306,9 @@ function FaqPreview() {
     <section className="border-t border-line py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
-          <SectionHeading eyebrow="Questions" title="Good questions, straight answers." />
+          <SectionHeading eyebrow="Questions" title="Your warehouse questions, answered." />
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-muted">
-            <ShieldCheck className="size-4 text-copper" aria-hidden /> Verified listings · Transparent terms
+            <ShieldCheck className="size-4 text-copper" aria-hidden /> Verified spaces. Transparent terms.
           </p>
           <div className="mt-8">
             <ButtonLink href="/faq" variant="ghost">View all FAQs</ButtonLink>
@@ -286,7 +324,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <SectorMarquee />
       <TwoPaths />
       <ServicesBento />
       <HowItWorks />
@@ -294,7 +331,8 @@ export default function HomePage() {
       <Numbers />
       <NetworkTeaser />
       <WhyShedex />
-      <FounderNote />
+      <ForOwners />
+      <ShedexStandard />
       <FaqPreview />
       <EnquirySection />
     </>

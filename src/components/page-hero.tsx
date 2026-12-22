@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { Container, Eyebrow } from "./ui";
 import { Reveal } from "./reveal";
 
 interface PageHeroProps {
-  eyebrow: string;
+  /** Omit for no kicker line (marketing removed them from inner pages). */
+  eyebrow?: string;
   title: ReactNode;
   intro: ReactNode;
   image: string;
@@ -39,8 +41,8 @@ export function PageHero({ eyebrow, title, intro, image, crumbs, children }: Pag
           </ol>
         </nav>
         <Reveal>
-          <Eyebrow tone="light">{eyebrow}</Eyebrow>
-          <h1 className="mt-5 max-w-4xl font-display text-[clamp(2.5rem,1.4rem+4.4vw,5rem)] leading-[1.02] tracking-tight text-balance">
+          {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
+          <h1 className={cn("max-w-4xl font-display text-[clamp(2.5rem,1.4rem+4.4vw,5rem)] leading-[1.02] tracking-tight text-balance", eyebrow && "mt-5")}>
             {title}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">{intro}</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { getService, serviceToEnquiry, services } from "@/lib/content";
 import { ServiceCard } from "@/components/blocks";
 import { EnquirySection } from "@/components/enquiry-section";
@@ -31,18 +32,17 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   return (
     <>
       <PageHero
-        eyebrow={service.name}
         title={service.headline}
         intro={service.summary}
         image={service.image}
         crumbs={[{ label: "Services", href: "/services" }, { label: service.name }]}
       >
-        <ButtonLink href="#enquire" variant="light">Enquire about {service.name}</ButtonLink>
+        <ButtonLink href="#enquire" variant="light">{service.heroCta}</ButtonLink>
       </PageHero>
 
       {/* Outcomes strip */}
       <section className="border-b border-line bg-white">
-        <Container className="grid gap-6 py-8 sm:grid-cols-3">
+        <Container className={cn("grid gap-6 py-8", service.outcomes.length > 3 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3")}>
           {service.outcomes.map((o) => (
             <p key={o} className="flex items-center gap-3 font-semibold text-ink">
               <span className="grid size-8 place-items-center rounded-full bg-sand text-copper">
@@ -61,7 +61,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <span className="grid size-14 place-items-center rounded-2xl bg-ink text-gold">
               <Icon className="size-6" aria-hidden />
             </span>
-            <SectionHeading className="mt-8" eyebrow="What’s included" title="Capabilities built for real operations." />
+            <SectionHeading className="mt-8" eyebrow="What’s included" title={service.capabilitiesTitle} />
             <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[1.75rem] lg:block">
               <Image src={service.image} alt="" fill sizes="35vw" className="object-cover" />
             </div>
@@ -92,18 +92,20 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <div className="bg-sand/40">
         <EnquirySection
-          eyebrow={`Enquire · ${service.name}`}
-          title={<>Let’s scope your <span className="italic text-copper">{service.name.toLowerCase()}</span> needs.</>}
+          eyebrow={service.enquiryEyebrow}
+          title={<>Tell us about <span className="italic text-copper">your requirements.</span></>}
+          intro="Share your requirements, and our team will contact you within 24 hours to discuss suitable options."
           defaultType={serviceToEnquiry[service.slug]}
+          formVariant="service"
         />
       </div>
 
       <section className="py-24 sm:py-32">
         <Container>
-          <SectionHeading eyebrow="Pairs well with" title="Related services" />
+          <SectionHeading eyebrow="Explore more services" title="Related services" />
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {related.map((s) => (
-              <ServiceCard key={s.slug} service={s} index={services.indexOf(s)} />
+              <ServiceCard key={s.slug} service={s} index={services.indexOf(s)} text={s.related} />
             ))}
           </div>
         </Container>

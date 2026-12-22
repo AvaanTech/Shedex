@@ -7,12 +7,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, LoaderCircle, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
-import { enquiryTypes } from "@/lib/content";
+import { enquiryTypes, formCopy } from "@/lib/content";
 import { enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
 import { cn } from "@/lib/utils";
 
+export type FormVariant = keyof typeof formCopy;
+
 interface EnquiryFormProps {
   defaultType?: string;
+  /** Which label set marketing wrote for this page. */
+  variant?: FormVariant;
   className?: string;
 }
 
@@ -46,7 +50,34 @@ function Field({ label, id, error, required, children, className }: {
 const isKnownType = (v: string | null | undefined): v is string =>
   !!v && enquiryTypes.some((t) => t.value === v);
 
-export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
+/** Google Apps Script web app URL (ends in /exec). Baked in at build time. */
+const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+const GENERIC_ERROR = "We couldn't send your enquiry right now. Please try again, or call or email us.";
+
+interface LeadResponse {
+  ok: boolean;
+  error?: string;
+}
+
+/**
+ * Form-encoded body for the Apps Script (it reads e.parameter).
+ * No custom headers on purpose: a JSON Content-Type would trigger a CORS preflight Apps Script cannot answer.
+ */
+function toLeadBody(data: EnquiryInput): URLSearchParams {
+  const fields = {
+    ...data,
+    type: enquiryTypes.find((t) => t.value === data.type)?.label ?? data.type,
+    source: `website${window.location.pathname}`,
+  };
+  return new URLSearchParams(
+    Object.entries(fields)
+      .filter(([, value]) => value !== undefined)
+      .map(([key, value]) => [key, String(value)]),
+  );
+}
+
+export function EnquiryForm({ defaultType, variant = "general", className }: EnquiryFormProps) {
+  const copy = formCopy[variant];
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const {
@@ -63,18 +94,24 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
   });
 
   const onSubmit = async (data: EnquiryInput) => {
+    if (!LEAD_ENDPOINT) {
+      console.error("[enquiry] NEXT_PUBLIC_LEAD_ENDPOINT is not set. Add it to .env.local / Vercel env vars and rebuild.");
+      toast.error(GENERIC_ERROR);
+      return;
+    }
     setSubmitting(true);
     try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const body: { success: boolean; error?: string } = await res.json();
-      if (!res.ok || !body.success) throw new Error(body.error ?? "Something went wrong.");
+      const res = await fetch(LEAD_ENDPOINT, { method: "POST", body: toLeadBody(data) });
+      const result: LeadResponse = await res.json();
+      if (!result.ok) {
+        toast.error(result.error ?? GENERIC_ERROR);
+        setSubmitting(false);
+        return;
+      }
       router.push("/thank-you");
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      console.error("[enquiry] submission failed", error);
+      toast.error(GENERIC_ERROR);
       setSubmitting(false);
     }
   };
@@ -86,19 +123,19 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className={cn("grid gap-5 sm:grid-cols-2", className)}>
-      <Field label="Full name" id="name" required error={errors.name?.message}>
+      <Field label={copy.name} id="name" required error={errors.name?.message}>
         <input id="name" autoComplete="name" placeholder="Priya Mehta" className={fieldBase} {...register("name")} {...aria("name")} />
       </Field>
-      <Field label="Company" id="company" error={errors.company?.message}>
+      <Field label={copy.company} id="company" error={errors.company?.message}>
         <input id="company" autoComplete="organization" placeholder="Company name" className={fieldBase} {...register("company")} />
       </Field>
-      <Field label="Work email" id="email" required error={errors.email?.message}>
+      <Field label={copy.email} id="email" required error={errors.email?.message}>
         <input id="email" type="email" autoComplete="email" placeholder="you@company.com" className={fieldBase} {...register("email")} {...aria("email")} />
       </Field>
-      <Field label="Mobile number" id="phone" required error={errors.phone?.message}>
+      <Field label={copy.phone} id="phone" required error={errors.phone?.message}>
         <input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={fieldBase} {...register("phone")} {...aria("phone")} />
       </Field>
-      <Field label="I’m interested in" id="type" required error={errors.type?.message}>
+      <Field label={copy.type} id="type" required error={errors.type?.message}>
         <select id="type" className={cn(fieldBase, "appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20fill=%22none%22%20stroke=%22%235b6577%22%20stroke-width=%222%22%3E%3Cpath%20d=%22m4%206%204%204%204-4%22/%3E%3C/svg%3E')] bg-[position:right_1rem_center] bg-no-repeat pr-10")} {...register("type")} {...aria("type")}>
           <option value="" disabled>
             Select an option
@@ -110,13 +147,13 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
           ))}
         </select>
       </Field>
-      <Field label="Preferred city" id="city" error={errors.city?.message}>
+      <Field label={copy.city} id="city" error={errors.city?.message}>
         <input id="city" autoComplete="address-level2" placeholder="e.g. Pune, Bhiwandi" className={fieldBase} {...register("city")} />
       </Field>
-      <Field label="Approx. area (sq. ft.)" id="area" error={errors.area?.message} className="sm:col-span-2">
+      <Field label={copy.area} id="area" error={errors.area?.message} className="sm:col-span-2">
         <input id="area" inputMode="numeric" placeholder="e.g. 25,000" className={fieldBase} {...register("area")} />
       </Field>
-      <Field label="Tell us more" id="message" error={errors.message?.message} className="sm:col-span-2">
+      <Field label={copy.message} id="message" error={errors.message?.message} className="sm:col-span-2">
         <textarea id="message" rows={4} placeholder="Timelines, infrastructure needs, dock count, compliance…" className={cn(fieldBase, "resize-y")} {...register("message")} {...aria("message")} />
       </Field>
 
@@ -130,9 +167,9 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
         <label className="flex cursor-pointer items-start gap-3 text-sm text-muted">
           <input type="checkbox" className="mt-0.5 size-4 shrink-0 accent-copper" {...register("consent")} {...aria("consent")} />
           <span>
-            I agree to be contacted by ShedEx about my enquiry and accept the{" "}
+            {copy.consent}{" "}
             <Link href="/legal#privacy" className="font-medium text-ink underline underline-offset-2 hover:text-copper">
-              privacy policy
+              Privacy Policy
             </Link>
             .
           </span>
@@ -146,7 +183,7 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
 
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="inline-flex items-center gap-2 text-xs text-muted">
-          <ShieldCheck className="size-4 text-copper" aria-hidden /> We reply within 24 hours. No spam, ever.
+          <ShieldCheck className="size-4 text-copper" aria-hidden /> {copy.note}
         </p>
         <button
           type="submit"
@@ -159,7 +196,7 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
             </>
           ) : (
             <>
-              Send enquiry <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              {copy.submit} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </>
           )}
         </button>
@@ -169,7 +206,7 @@ export function EnquiryForm({ defaultType, className }: EnquiryFormProps) {
 }
 
 /** Reads `?type=` from the URL to pre-select the enquiry type. Wrap in <Suspense>. */
-export function EnquiryFormFromQuery({ fallbackType, className }: { fallbackType?: string; className?: string }) {
+export function EnquiryFormFromQuery({ fallbackType, variant, className }: { fallbackType?: string; variant?: FormVariant; className?: string }) {
   const params = useSearchParams();
-  return <EnquiryForm defaultType={params.get("type") ?? fallbackType} className={className} />;
+  return <EnquiryForm defaultType={params.get("type") ?? fallbackType} variant={variant} className={className} />;
 }

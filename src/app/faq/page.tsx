@@ -24,9 +24,8 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <PageHero
-        eyebrow="FAQ"
-        title={<>Have questions? <span className="italic text-gold">We’ve got answers.</span></>}
-        intro="Everything you need to know about finding, renting and listing warehouses with ShedEx."
+        title={<>Questions about warehousing? <span className="italic text-gold">We have answers.</span></>}
+        intro="Find answers to common questions about finding, renting and listing warehouse space with ShedEx."
         image={images.boxes}
         crumbs={[{ label: "FAQ" }]}
       />
@@ -62,11 +61,11 @@ export default function FaqPage() {
             <div className="flex gap-5">
               <MessageCircleQuestion className="size-10 shrink-0 text-gold" aria-hidden />
               <div>
-                <h2 className="font-display text-3xl sm:text-4xl">Didn’t find what you’re looking for?</h2>
-                <p className="mt-3 max-w-xl text-white/70">Our customer team is happy to help with anything else — just ask.</p>
+                <h2 className="font-display text-3xl sm:text-4xl">Need more help?</h2>
+                <p className="mt-3 max-w-xl text-white/70">Our team is here to help. Contact ShedEx support for assistance.</p>
               </div>
             </div>
-            <ButtonLink href="/contact" variant="light" className="shrink-0">Contact support</ButtonLink>
+            <ButtonLink href="/contact" variant="light" className="shrink-0">Contact Support</ButtonLink>
           </div>
         </Container>
       </section>

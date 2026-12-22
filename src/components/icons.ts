@@ -1,6 +1,6 @@
 import {
-  Boxes, Briefcase, Building, ChartColumn, ClipboardList, Cpu, Forklift, Handshake,
-  Headset, LifeBuoy, Map, Newspaper, Radar, Search, SlidersHorizontal, TrendingUp,
+  Boxes, Building, ChartColumn, ClipboardList, Cpu, Forklift, Handshake,
+  Headset, Map, Radar, Search, TrendingUp,
   Truck, Users, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -10,7 +10,6 @@ export const icons: Record<string, LucideIcon> = {
   users: Users,
   boxes: Boxes,
   forklift: Forklift,
-  sliders: SlidersHorizontal,
   workflow: Workflow,
   headset: Headset,
   map: Map,
@@ -22,7 +21,4 @@ export const icons: Record<string, LucideIcon> = {
   cpu: Cpu,
   truck: Truck,
   building: Building,
-  lifebuoy: LifeBuoy,
-  briefcase: Briefcase,
-  newspaper: Newspaper,
 };

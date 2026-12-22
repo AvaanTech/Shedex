@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { company, services } from "@/lib/content";
+import { company, headline, services } from "@/lib/content";
 import { Container } from "./ui";
 import { Logo } from "./logo";
 
@@ -13,7 +13,6 @@ const columns = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Careers", href: "/about#careers" },
       { label: "Our network", href: "/network" },
       { label: "Solutions", href: "/solutions" },
       { label: "For landlords", href: "/list-your-warehouse" },
@@ -38,7 +37,7 @@ export function SiteFooter() {
       <Container className="relative">
         <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <p className="max-w-xl font-display text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.05] tracking-tight">
-            Warehousing, simplified. <span className="italic text-gold">Services, amplified.</span>
+            {headline[0]} <span className="italic text-gold">{headline[1]}</span>
           </p>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link href="/contact?type=find-space" className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink hover:bg-gold">
