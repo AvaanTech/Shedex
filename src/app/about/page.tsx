@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Compass, Quote, Target } from "lucide-react";
-import { expertise, images, leadership } from "@/lib/content";
-import { MetricsBand } from "@/components/blocks";
-import { icons } from "@/components/icons";
+import { Check, Eye, Quote, Target } from "lucide-react";
+import { careerPerks, images, leadership } from "@/lib/content";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { Container, SectionHeading } from "@/components/ui";
+import { ButtonLink, Container, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -59,7 +57,7 @@ export default function AboutPage() {
         <Container className="grid gap-5 lg:grid-cols-2">
           {[
             { icon: Target, label: "Our mission", text: "To build a leading warehouse search platform in India, helping businesses find available warehouse space and the services they need, across PIN codes, through a single search." },
-            { icon: Compass, label: "Our vision", text: "To become India's most trusted warehousing platform, making it easy to find and book warehouse space, list properties and access manpower, equipment, technology and distribution support on a pay-as-you-use basis." },
+            { icon: Eye, label: "Our vision", text: "To become India's most trusted warehousing platform, making it easy to find and book warehouse space, list properties and access manpower, equipment, technology and distribution support on a pay-as-you-use basis." },
           ].map(({ icon: Icon, label, text }, i) => (
             <Reveal key={label} delay={i * 0.08}>
               <article className={i === 0 ? "h-full rounded-[2rem] bg-ink p-10 text-white sm:p-12" : "h-full rounded-[2rem] bg-sand p-10 text-ink sm:p-12"}>
@@ -105,12 +103,12 @@ export default function AboutPage() {
             title="Meet the team behind ShedEx."
             intro="Our team brings extensive warehousing experience and dedicated support to every customer we serve."
           />
-          <ul className="mt-14 grid max-w-lg grid-cols-2 gap-5">
+          <ul className="mt-14 grid grid-cols-2 gap-5">
             {leadership.map((m, i) => (
               <li key={m.name}>
                 <Reveal delay={i * 0.06}>
                   {/* Initials until real headshots are supplied. */}
-                  <div className="grid aspect-[3/4] place-items-center rounded-[1.5rem] bg-sand font-display text-6xl text-copper" aria-hidden>
+                  <div className="grid aspect-[3/4] place-items-center sm:aspect-[4/3] rounded-[1.5rem] bg-sand font-display text-6xl text-copper" aria-hidden>
                     {m.name.split(" ").map((w) => w[0]).join("")}
                   </div>
                   <h3 className="mt-4 font-semibold text-ink">{m.name}</h3>
@@ -122,26 +120,29 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Expertise */}
-      <section className="grain relative overflow-hidden bg-ink py-24 text-white sm:py-32">
-        <div className="blueprint absolute inset-0" aria-hidden />
-        <Container className="relative">
-          <SectionHeading tone="light" eyebrow="Core expertise" title="United by a common goal." intro="To make ShedEx the go-to platform for reliable, flexible and convenient warehousing." />
-          <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {expertise.map((e) => {
-              const Icon = icons[e.icon];
-              return (
-                <div key={e.title} className="bg-ink p-8">
-                  <Icon className="size-7 text-gold" aria-hidden />
-                  <h3 className="mt-6 font-display text-2xl">{e.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">{e.text}</p>
-                </div>
-              );
-            })}
+      {/* Careers */}
+      <section id="careers" className="scroll-mt-20 border-t border-line py-24 sm:py-32">
+        <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeading
+              eyebrow="Careers"
+              title="Help shape the future of warehousing and logistics."
+              intro="Join us in making warehouse discovery and access simpler. We welcome fresh ideas, relevant skills and a collaborative approach."
+            />
+            <ul className="mt-8 space-y-3">
+              {careerPerks.map((p) => (
+                <li key={p} className="flex items-center gap-3 font-medium text-ink">
+                  <Check className="size-4 text-copper" aria-hidden /> {p}
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href="/contact?type=careers" className="mt-10">Explore careers</ButtonLink>
           </div>
-          <div className="mt-5">
-            <MetricsBand tone="dark" />
-          </div>
+          <Reveal>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
+              <Image src={images.office} alt="ShedEx team collaborating in the office" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
         </Container>
       </section>
     </>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, LoaderCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, LoaderCircle, MailCheck } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
 import { enquiryTypes, formCopy } from "@/lib/content";
@@ -183,7 +183,7 @@ export function EnquiryForm({ defaultType, variant = "general", className }: Enq
 
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="inline-flex items-center gap-2 text-xs text-muted">
-          <ShieldCheck className="size-4 text-copper" aria-hidden /> {copy.note}
+          <MailCheck className="size-4 text-copper" aria-hidden /> {copy.note}
         </p>
         <button
           type="submit"

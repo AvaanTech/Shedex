@@ -75,7 +75,7 @@ export interface Service {
   capabilitiesTitle: string;
   /** Label above the enquiry form on the service page (the CAPEX doc differs from the rest). */
   enquiryEyebrow: string;
-  icon: "search" | "users" | "boxes" | "forklift";
+  icon: "search" | "hardhat" | "boxes" | "forklift";
   image: string;
   features: Feature[];
   outcomes: string[];
@@ -151,7 +151,7 @@ export const services: Service[] = [
     heroCta: "Explore Manpower Support",
     capabilitiesTitle: "Staffing solutions for your warehouse operations",
     enquiryEyebrow: "Send an enquiry",
-    icon: "users",
+    icon: "hardhat",
     image: images.floor,
     features: [
       { title: "Skilled manpower", text: "Trained personnel for technical roles, including forklift operation and inventory control." },
@@ -212,7 +212,7 @@ export interface Audience {
 export const audiences: Audience[] = [
   {
     id: "b2b",
-    label: "B2B · Corporate and Logistics companies",
+    label: "Corporate and Logistics companies",
     title: "Warehouse space built for enterprise operations",
     text: "For large businesses and manufacturers, ShedEx offers spacious warehouses for bulk storage, from raw materials to finished goods. Our facilities are designed to accommodate high volumes and the demands of B2B operations.",
     homeTitle: "Warehouse space for growing businesses",
@@ -225,7 +225,7 @@ export const audiences: Audience[] = [
   },
   {
     id: "b2c",
-    label: "B2C · Businesses across industries",
+    label: "Businesses across industries",
     title: "Warehouses closer to your customers",
     text: "If you sell directly to customers, ShedEx helps you find warehouses in locations close to demand. Search by location, store inventory closer to your buyers and support faster deliveries.",
     benefits: ["Storage space tailored to your inventory", "Storage, staffing and distribution support in one place", "Stay informed about your inventory"],
@@ -236,7 +236,7 @@ export const audiences: Audience[] = [
   {
     // Homepage tab only: the Solutions doc removed this section.
     id: "d2c",
-    label: "D2C · Logistics service providers",
+    label: "Logistics service providers",
     title: "Fulfilment-ready space for fast-growing brands",
     text: "For D2C brands, ShedEx provides fulfilment-ready warehouses designed for the speed and variability of online businesses.",
     benefits: ["Fast-paced warehousing", "Flexible & customisable", "Real-time insights"],
@@ -355,8 +355,8 @@ export const landlordBenefits = [
     text: "Share your warehouse details, and our team will review your listing before making it visible to businesses searching for space.",
     icon: "clipboard",
   },
-  { title: "Reach businesses across India", text: "Showcase your warehouse to businesses searching for space across India.", icon: "radar" },
-  { title: "Support at every step", text: "Your dedicated relationship manager helps coordinate enquiries, site visits and paperwork.", icon: "handshake" },
+  { title: "Reach businesses across India", text: "Showcase your warehouse to businesses searching for space across India.", icon: "tower" },
+  { title: "Support at every step", text: "Your dedicated relationship manager helps coordinate enquiries, site visits and paperwork.", icon: "support" },
   {
     title: "Make the most of your warehouse space",
     text: "Get local pricing insights and demand information to help you attract tenants and rent out your space sooner.",
@@ -370,12 +370,13 @@ export const leadership = [
   { name: "Bablu Tiwari", role: "Chief Operating Officer" },
 ];
 
-export const expertise = [
-  { title: "Technology innovators", text: "Keeping ShedEx at the forefront of digital warehousing.", icon: "cpu" },
-  { title: "Logistics specialists", text: "Designing solutions for B2B, B2C and D2C operations.", icon: "truck" },
-  { title: "Customer service champions", text: "Here 24/7 for every question and requirement.", icon: "headset" },
-  { title: "Property professionals", text: "Experts in what makes a warehouse rental succeed.", icon: "building" },
-] as const;
+export const careerPerks = [
+  "Fresh ideas welcome",
+  "Opportunities to grow",
+  "One team, working together",
+  "Explore diverse career paths",
+  "Learn from experienced professionals",
+];
 
 export interface Faq {
   q: string;

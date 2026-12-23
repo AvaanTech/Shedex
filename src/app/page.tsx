@@ -3,15 +3,15 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
-  Building,
   Cctv,
   Check,
-  Flame,
+  FireExtinguisher,
   Lightbulb,
   PackageSearch,
-  ParkingSquare,
   ShieldCheck,
+  SquareParking,
   Truck,
+  Warehouse,
   Wind,
 } from "lucide-react";
 import { audiences, faqs, headline, homeCityList, images, metrics, services } from "@/lib/content";
@@ -32,9 +32,9 @@ const standards = [
   { icon: Wind, title: "Proper ventilation" },
   { icon: Lightbulb, title: "Bright, well light spaces" },
   { icon: Cctv, title: "24x7 CCTV surveillance and access control" },
-  { icon: Flame, title: "Fire alarm & sprinklers" },
+  { icon: FireExtinguisher, title: "Fire alarm & sprinklers" },
   { icon: Truck, title: "Truck-accessible loading docks" },
-  { icon: ParkingSquare, title: "Parking on site" },
+  { icon: SquareParking, title: "Parking on site" },
 ];
 
 function Hero() {
@@ -97,7 +97,7 @@ function TwoPaths() {
       image: images.floor,
     },
     {
-      icon: Building,
+      icon: Warehouse,
       kicker: "For warehouse owners",
       title: "Have a warehouse to lease?",
       text: "List your warehouse to reach businesses looking for space. Our team will guide you through every step of the listing process.",
