@@ -1,0 +1,132 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cities } from "@/lib/content";
+import { cn } from "@/lib/utils";
+import { CountUp } from "./count-up";
+import { Reveal } from "./reveal";
+
+/** Horizontally scrollable, scroll-snap carousel of key city cards. */
+export function CityCarousel({ limit, homeNotes = false }: { limit?: number; homeNotes?: boolean }) {
+  const list = limit ? cities.slice(0, limit) : cities;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [stopCount, setStopCount] = useState(list.length);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(list.length > 1);
+
+  const getStep = useCallback(() => {
+    const el = trackRef.current;
+    if (!el || el.children.length < 2) return el?.clientWidth ?? 1;
+    const first = el.children[0] as HTMLElement;
+    const second = el.children[1] as HTMLElement;
+    return second.offsetLeft - first.offsetLeft;
+  }, []);
+
+  const sync = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const step = getStep();
+    const count = step > 0 ? Math.max(1, Math.round(maxScroll / step) + 1) : 1;
+    setStopCount(count);
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < maxScroll - 4);
+    setActive(step > 0 ? Math.min(count - 1, Math.round(el.scrollLeft / step)) : 0);
+  }, [getStep]);
+
+  useEffect(() => {
+    sync();
+    const el = trackRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(sync);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [sync]);
+
+  const scrollToStop = (index: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(stopCount - 1, index));
+    el.scrollTo({ left: clamped * getStep(), behavior: "smooth" });
+  };
+
+  return (
+    <Reveal>
+      <div role="region" aria-roledescription="carousel" aria-label="Cities we serve">
+        <div
+          ref={trackRef}
+          onScroll={sync}
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {list.map((c) => (
+            <article
+              key={c.name}
+              className="group relative aspect-[4/5] w-[85%] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink sm:aspect-[4/4.6] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
+            >
+              <Image
+                src={c.image}
+                alt={`${c.name} cityscape`}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
+                className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                <p className="font-display text-5xl tracking-tight">
+                  <CountUp value={c.warehouses} suffix="+" />
+                </p>
+                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">Warehouses</p>
+                <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
+                <p className="mt-1 text-sm text-white/70">{(homeNotes && c.homeNote) || c.note}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {stopCount > 1 && (
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2" role="group" aria-label="Carousel pagination">
+              {Array.from({ length: stopCount }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => scrollToStop(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                  aria-current={i === active ? "true" : undefined}
+                  className={cn(
+                    "h-2 rounded-full transition-all duration-300",
+                    i === active ? "w-8 bg-ink" : "w-2 bg-ink/20 hover:bg-ink/40",
+                  )}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToStop(active - 1)}
+                disabled={!canPrev}
+                aria-label="Previous city"
+                className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-35"
+              >
+                <ChevronLeft className="size-5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToStop(active + 1)}
+                disabled={!canNext}
+                aria-label="Next city"
+                className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-35"
+              >
+                <ChevronRight className="size-5" aria-hidden />
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </Reveal>
+  );
+}

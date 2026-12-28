@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapPin } from "lucide-react";
-import { images, metrics, moreCities } from "@/lib/content";
-import { CityGrid, MetricsBand } from "@/components/blocks";
+import { images, metrics } from "@/lib/content";
+import { CityCarousel, MetricsBand } from "@/components/blocks";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
@@ -29,17 +29,17 @@ export default function NetworkPage() {
         </Container>
       </section>
 
-      <section className="pb-24 sm:pb-32">
+      <section className="pb-18 sm:pb-18">
         <Container>
           <SectionHeading
             eyebrow="Cities we serve"
             title="Explore our key markets."
             intro="Explore available warehouses in key cities, with on-ground teams supporting site visits, verification and landlord coordination."
           />
-          <div className="mt-14">
-            <CityGrid />
+          <div className="mt-10">
+            <CityCarousel />
           </div>
-          <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+         {/* <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {moreCities.map((c, i) => (
               <li key={c.name}>
                 <Reveal delay={(i % 3) * 0.06} className="h-full rounded-[1.5rem] border border-line bg-white p-7">
@@ -49,11 +49,11 @@ export default function NetworkPage() {
                 </Reveal>
               </li>
             ))}
-          </ul>
+          </ul>*/}
         </Container>
       </section>
 
-      <section className="py-24 sm:py-32">
+      <section className="pb-14 sm:pb-14">
         <Container className="flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-dashed border-copper/40 bg-sand/40 p-8 sm:p-14 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">Looking for a warehouse in another city?</h2>

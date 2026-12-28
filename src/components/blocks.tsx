@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
-import { cities, metrics, pillars, processSteps, services, type Service, type ServiceSlug } from "@/lib/content";
+import { metrics, pillars, processSteps, services, type Service, type ServiceSlug } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { CityCarousel } from "./city-carousel";
 import { CountUp } from "./count-up";
 import { icons } from "./icons";
 import { Reveal } from "./reveal";
+
+export { CityCarousel };
 
 /** Photo card linking to a service detail page. `text` overrides the homepage blurb (related-services cards use their own copy). */
 export function ServiceCard({ service, index, large = false, text = service.short }: { service: Service; index: number; large?: boolean; text?: string }) {
@@ -101,33 +104,7 @@ export function PillarsGrid() {
 }
 
 export function CityGrid({ limit, homeNotes = false }: { limit?: number; homeNotes?: boolean }) {
-  const list = limit ? cities.slice(0, limit) : cities;
-  return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {list.map((c, i) => (
-        <Reveal key={c.name} delay={(i % 3) * 0.08}>
-          <article className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-ink sm:aspect-[4/4.6]">
-            <Image
-              src={c.image}
-              alt={`${c.name} cityscape`}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" aria-hidden />
-            <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-              <p className="font-display text-5xl tracking-tight">
-                <CountUp value={c.warehouses} suffix="+" />
-              </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">Warehouses</p>
-              <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
-              <p className="mt-1 text-sm text-white/70">{(homeNotes && c.homeNote) || c.note}</p>
-            </div>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  );
+  return <CityCarousel limit={limit} homeNotes={homeNotes} />;
 }
 
 /** "Recommended services" chips linking to each service page. */

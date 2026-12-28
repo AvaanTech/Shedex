@@ -19,8 +19,8 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
-        title={<>Warehouse solutions <span className="italic text-gold">for businesses and warehouse owners.</span></>}
-        intro="Whether you need to find the right warehouse or list available space, ShedEx connects businesses and warehouse owners on one platform."
+        title={<>Warehouse solutions <span className="italic text-gold">for businesses across industries.</span></>}
+        intro="ShedEx helps businesses find suitable warehouse space and the operational support they need, all on one platform."
         image={images.highway}
         crumbs={[{ label: "Solutions" }]}
       />

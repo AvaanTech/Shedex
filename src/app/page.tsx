@@ -25,7 +25,7 @@ import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui"
 
 /** Homepage tabs use the homepage copy where marketing wrote one; otherwise the Solutions copy. */
 const homeAudiences = audiences.map((a) => ({ ...a, title: a.homeTitle ?? a.title, text: a.homeText ?? a.text }));
-const landlords = audiences.find((a) => a.id === "landlords")!;
+const landlords = audiences.find((a) => a.id === "landlords");
 
 /** Moved here from the Solutions page. */
 const standards = [
@@ -57,7 +57,7 @@ function Hero() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/contact?type=find-space" variant="light">Find warehouse space</ButtonLink>
-            <ButtonLink href="/list-your-warehouse" variant="outline-light">List your warehouse</ButtonLink>
+         {/* // <ButtonLink href="/list-your-warehouse" variant="outline-light">List your warehouse</ButtonLink> */}
           </div>
         </Reveal>
 
@@ -94,42 +94,33 @@ function TwoPaths() {
       text: "Explore verified warehouse options, schedule site visits and access the operational support your business needs.",
       href: "/contact?type=find-space",
       cta: "Find Warehouse Space",
-      image: images.floor,
-    },
-    {
-      icon: Warehouse,
-      kicker: "For warehouse owners",
-      title: "Have a warehouse to lease?",
-      text: "List your warehouse to reach businesses looking for space. Our team will guide you through every step of the listing process.",
-      href: "/list-your-warehouse",
-      cta: "List Your Warehouse",
-      image: images.roofAerial,
+      image: images.lookingforwarehousespace,
     },
   ];
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-24 sm:py-32">  
       <Container>
         <SectionHeading
           eyebrow="Built for both sides of warehousing"
-          title={<>Connecting businesses <span className="italic text-copper">seeking</span> warehouse space with owners who have space <span className="italic text-copper">available</span>.</>}
+          title={<>Connecting businesses with warehouse space and <span className="italic text-copper">support solutions</span></>}
         />
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-14 grid grid-cols-1 gap-5">
           {paths.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>
-              <Link href={p.href} className="group grid h-full overflow-hidden rounded-[2rem] border border-line bg-white sm:grid-cols-[1fr_0.85fr]">
-                <div className="flex flex-col p-8 sm:p-10">
+              <Link href={p.href} className="group grid h-full overflow-hidden rounded-[2rem] border border-line bg-white sm:grid-cols-[1fr_0.85fr] lg:min-h-[420px]">
+                <div className="flex flex-col p-8 sm:p-10 lg:p-14">
                   <span className="grid size-12 place-items-center rounded-2xl bg-sand text-copper">
                     <p.icon className="size-5" aria-hidden />
                   </span>
                   <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-muted">{p.kicker}</p>
                   <h3 className="mt-2 font-display text-4xl text-ink">{p.title}</h3>
-                  <p className="mt-4 flex-1 leading-relaxed text-muted">{p.text}</p>
+                  <p className="mt-4 max-w-lg flex-1 leading-relaxed text-muted">{p.text}</p>
                   <span className="mt-8 inline-flex items-center gap-2 font-semibold text-ink group-hover:text-copper">
                     {p.cta} <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                   </span>
                 </div>
-                <div className="relative min-h-56 overflow-hidden">
-                  <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 22vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
+                <div className="relative min-h-64 overflow-hidden sm:min-h-80">
+                  <Image src={p.image} alt="" fill sizes="(min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
                 </div>
               </Link>
             </Reveal>
@@ -210,26 +201,7 @@ function Numbers() {
   );
 }
 
-function NetworkTeaser() {
-  return (
-    <section className="pb-24 sm:pb-32">
-      <Container>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading
-            eyebrow="Our network"
-            title="Explore warehouse options across India’s key logistics markets."
-            intro="Explore warehouse options across 50+ cities and 500+ PIN codes."
-          />
-          <ButtonLink href="/network" variant="ghost" className="shrink-0">Explore the network</ButtonLink>
-        </div>
-        <div className="mt-14">
-          <CityGrid limit={3} homeNotes />
-        </div>
-        <p className="mt-8 text-sm leading-relaxed text-muted">{homeCityList.join(" / ")}</p>
-      </Container>
-    </section>
-  );
-}
+{ }
 
 function WhyShedex() {
   return (
@@ -246,9 +218,10 @@ function WhyShedex() {
 
 /** Landlord block moved here from the Solutions page. */
 function ForOwners() {
+  if (!landlords) return null;
   return (
     <section className="py-24 sm:py-32">
-      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+       {/* <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <Eyebrow>For warehouse owners</Eyebrow>
           <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">{landlords.title}</h2>
@@ -265,14 +238,14 @@ function ForOwners() {
           </ul>
           {landlords.recommended && <RecommendedServices slugs={landlords.recommended} />}
           <ButtonLink href={landlords.cta.href} className="mt-10">{landlords.cta.label}</ButtonLink>
-        </Reveal>
+        </Reveal> 
         <Reveal delay={0.1}>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image src={landlords.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
-        </Reveal>
-      </Container>
-    </section>
+        </Reveal> 
+      </Container> */}
+    </section> 
   );
 }
 
@@ -286,7 +259,7 @@ function ShedexStandard() {
           tone="light"
           eyebrow="The ShedEx standard"
           title="Every warehouse is checked before it is listed."
-          intro="Whether you're looking for space or listing yours, every warehouse on ShedEx must have these basics in place for safety and smooth daily work."
+          intro="Every warehouse listed on ShedEx meets essential standards designed to support safe, efficient daily operations."
         />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {standards.map(({ icon: Icon, title }) => (
@@ -301,7 +274,7 @@ function ShedexStandard() {
   );
 }
 
-function FaqPreview() {
+{/* function FaqPreview() {
   return (
     <section className="border-t border-line py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -318,7 +291,7 @@ function FaqPreview() {
       </Container>
     </section>
   );
-}
+}*/}
 
 export default function HomePage() {
   return (
@@ -329,11 +302,11 @@ export default function HomePage() {
       <HowItWorks />
       <WhoWeServe />
       <Numbers />
-      <NetworkTeaser />
+ {/*    <NetworkTeaser/> */}
       <WhyShedex />
       <ForOwners />
       <ShedexStandard />
-      <FaqPreview />
+    {/*  <FaqPreview /> */}
       <EnquirySection />
     </>
   );

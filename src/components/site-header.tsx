@@ -48,8 +48,8 @@ export function SiteHeader() {
         solid ? "bg-paper/85 shadow-[0_1px_0_rgb(11_27_51/0.08)] backdrop-blur-xl" : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Logo tone={solid ? "dark" : "light"} />
+       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+       <Logo tone={solid ? "dark" : "light"} />
 
         <nav aria-label="Main navigation" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -75,7 +75,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
+         {/* <a
             href={company.phoneHref}
             className={cn(
               "hidden items-center gap-2 text-sm font-medium xl:inline-flex",
@@ -84,7 +84,7 @@ export function SiteHeader() {
           >
             <Phone className="size-4" aria-hidden />
             {company.phone}
-          </a>
+          </a>*/}
           <Link
             href="/contact"
             className={cn(
@@ -109,7 +109,7 @@ export function SiteHeader() {
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
-      </div>
+      </div> 
 
       <AnimatePresence>
         {open && (

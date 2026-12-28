@@ -1,7 +1,7 @@
 import {
-  Boxes, ChartNoAxesColumnIncreasing, ClipboardList, Forklift, HardHat,
-  Headset, MapPinned, RadioTower, Search, TrendingUp,
-  UserRoundCheck, Workflow, type LucideIcon,
+  Boxes, ChartNoAxesColumnIncreasing, ClipboardList, Forklift, GraduationCap, HardHat,
+  Headset, Heart, Lightbulb, MapPinned, RadioTower, Scale, Search, Target, TrendingUp,
+  UserRoundCheck, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
 /** Maps content-layer icon keys to Lucide components, keeping content.ts framework-free. */
@@ -18,4 +18,10 @@ export const icons: Record<string, LucideIcon> = {
   tower: RadioTower,
   support: UserRoundCheck,
   chart: ChartNoAxesColumnIncreasing,
+  scale: Scale,
+  graduation: GraduationCap,
+  lightbulb: Lightbulb,
+  target: Target,
+  heart: Heart,
+  users: UsersRound,
 };

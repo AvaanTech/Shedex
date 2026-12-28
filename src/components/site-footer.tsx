@@ -15,7 +15,8 @@ const columns = [
       { label: "About us", href: "/about" },
       { label: "Our network", href: "/network" },
       { label: "Solutions", href: "/solutions" },
-      { label: "For landlords", href: "/list-your-warehouse" },
+      { label: "Careers", href: "/careers" },
+    //  { label: "For landlords", href: "/list-your-warehouse" },
     ],
   },
   {
@@ -43,9 +44,9 @@ export function SiteFooter() {
             <Link href="/contact?type=find-space" className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink hover:bg-gold">
               Find a warehouse <ArrowUpRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/list-your-warehouse" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white hover:text-ink">
+           {/* <Link href="/list-your-warehouse" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white hover:text-ink">
               List your space
-            </Link>
+            </Link> */}
           </div>
         </div>
 

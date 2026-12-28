@@ -8,7 +8,7 @@ export const company = {
   tagline: "Smarter warehousing. Stronger supply chains.",
   description:
     "ShedEx is an AI-assisted warehousing platform giving real-time visibility of warehouse space across India — and the manpower, distribution and CAPEX support to run it.",
-  email: "info@shedex.com",
+  email: "info@shedex.in",
   phone: "+91 7751065809",
   phoneHref: "tel:+917751065809",
   hours: "Mon – Sat, 9:30 AM – 7:00 PM IST",
@@ -22,25 +22,28 @@ export const company = {
 
 /** Self-hosted photos in /public/images (sourced from Unsplash, free commercial licence). */
 export const images = {
-  hero: "/images/hero.jpg",
-  aisle: "/images/aisle.jpg",
-  floor: "/images/floor.jpg",
-  boxes: "/images/boxes.jpg",
-  forklift: "/images/forklift.jpg",
+  hero: "/images/home-hero-banner.webp",
+  aisle: "/images/ware-house-search-and-solutions.webp",
+  ourstorylarge: "/images/our-story-large.webp",
+  ourstorysmall:"/images/our-story-small.webp",
+  floor: "/images/man-power-support.webp",
+  boxes: "/images/distribution.webp",
+  forklift: "/images/capex-support.webp",
   engineer: "/images/engineer.jpg",
-  port: "/images/port.jpg",
-  portAerial: "/images/port-aerial.jpg",
-  containersDark: "/images/containers-dark.jpg",
-  truck: "/images/truck.jpg",
-  highway: "/images/highway.jpg",
+  port: "/images/warehouse-space-for-enterprise.webp",
+  portAerial: "/images/port-aerial.webp",
+  containersDark: "/images/network-hero.webp",
+  truck: "/images/warehouses-closer-to-customers.webp",
+  highway: "/images/solutions-hero.webp",
   parcel: "/images/parcel.jpg",
   roofAerial: "/images/roof-aerial.jpg",
-  meeting: "/images/meeting.jpg",
+  meeting: "/images/about-hero.webp",
   highFive: "/images/high-five.jpg",
-  handshake: "/images/handshake.jpg",
+  handshake: "/images/contact-hero.webp",
   office: "/images/office.jpg",
   ship: "/images/ship.jpg",
   industrial: "/images/industrial.jpg",
+  lookingforwarehousespace: "/images/looking-for-warehouse-space.webp",
 } as const;
 
 /** Homepage hero + footer headline (two lines; the second is set in gold italic). */
@@ -226,24 +229,24 @@ export const audiences: Audience[] = [
   {
     id: "b2c",
     label: "Businesses across industries",
-    title: "Warehouses closer to your customers",
-    text: "If you sell directly to customers, ShedEx helps you find warehouses in locations close to demand. Search by location, store inventory closer to your buyers and support faster deliveries.",
-    benefits: ["Storage space tailored to your inventory", "Storage, staffing and distribution support in one place", "Stay informed about your inventory"],
+    title: "Warehouse space closer to your customers",
+    text: "If you sell directly to customers, ShedEx helps you find warehouse space closer to your customers. Search by location, position inventory closer to buyers and support faster deliveries.",
+    benefits: ["Storage space that fits your inventory", "Storage, staffing and distribution support in one place", "Stay informed about your inventory"],
     image: images.truck,
-    cta: { label: "Find B2C space", href: "/contact?type=find-space" },
+    cta: { label: "Find Warehouse space", href: "/contact?type=find-space" },
     recommended: ["warehouse-search", "distribution", "manpower-support"],
   },
   {
     // Homepage tab only: the Solutions doc removed this section.
     id: "d2c",
     label: "Logistics service providers",
-    title: "Fulfilment-ready space for fast-growing brands",
-    text: "For D2C brands, ShedEx provides fulfilment-ready warehouses designed for the speed and variability of online businesses.",
-    benefits: ["Fast-paced warehousing", "Flexible & customisable", "Real-time insights"],
+    title: "Warehouse space for logistics service providers",
+    text: "For logistics service providers, ShedEx helps you find warehouse space in key locations, with staffing and distribution support to serve your clients efficently.",
+    benefits: ["Warehouses in key logistics locations ", "Flexible space options", "Staffing and distribution support"],
     image: images.parcel,
     cta: { label: "Scale your fulfilment", href: "/contact?type=find-space" },
   },
-  {
+  /* {
     id: "landlords",
     label: "Landlords and warehouse owners",
     // Moved from the Solutions page to the homepage; the homepage tab shows the same copy.
@@ -253,7 +256,7 @@ export const audiences: Audience[] = [
     image: images.roofAerial,
     cta: { label: "List Your Warehouse", href: "/list-your-warehouse" },
     recommended: ["capex-support", "manpower-support"],
-  },
+  }, */
 ];
 
 export const metrics = [
@@ -283,35 +286,35 @@ export const cities: City[] = [
     warehouses: 1200,
     note: "A major commercial hub with an established logistics network.",
     homeNote: "A major commercial centre with an established logistics network",
-    image: "/images/city-mumbai.jpg",
+    image: "/images/city-mumbai.webp",
   },
   {
     name: "Delhi NCR",
     warehouses: 800,
     note: "A major business hub with strong road and rail connectivity.",
     homeNote: "A major logistics market in northern India, with strong road and rail connectivity",
-    image: "/images/city-delhi.jpg",
+    image: "/images/city-delhi.webp",
   },
   {
     name: "Kolkata",
     warehouses: 800,
     note: "A key trade gateway to eastern and northeastern India.",
-    image: "/images/city-kolkata.jpg",
+    image: "/images/city-kolkata.webp",
   },
-  { name: "Bengaluru", warehouses: 600, note: "A growing hub for e-commerce, retail and technology.", image: "/images/city-bangalore.jpg" },
-  { name: "Chennai", warehouses: 550, note: "A major port city with a strong automotive and industrial base.", image: "/images/city-chennai.jpg" },
-  { name: "Pune", warehouses: 550, note: "A leading manufacturing hub with access to Mumbai’s ports.", image: "/images/industrial.jpg" },
+  { name: "Bengaluru", warehouses: 600, note: "A growing hub for e-commerce, retail and technology.", image: "/images/city-bengaluru.webp" },
+  { name: "Chennai", warehouses: 550, note: "A major port city with a strong automotive and industrial base.", image: "/images/city-chennai.webp" },
+  { name: "Pune", warehouses: 550, note: "A leading manufacturing hub with access to Mumbai’s ports.", image: "/images/city-pune.webp" },
 ];
 
 /** Network page: cities added by marketing without warehouse counts or photos. */
-export const moreCities = [
+{/*export const moreCities = [
   { name: "Hosur", note: "An industrial hub near Bengaluru, known for automotive and electronics manufacturing." },
   { name: "Hubli", note: "A key trade centre in North Karnataka along the Bengaluru–Pune corridor." },
   { name: "Bhubaneswar", note: "Odisha’s capital, with access to Paradip Port and eastern markets." },
   { name: "Hyderabad", note: "A major South Indian hub for pharmaceuticals and distribution." },
   { name: "Lucknow", note: "Uttar Pradesh’s capital and a growing consumer market." },
   { name: "Jaipur", note: "A key trade centre along the Delhi–Mumbai corridor." },
-];
+];*/}
 
 /** Homepage city line, in marketing's order. */
 export const homeCityList = [
@@ -403,14 +406,14 @@ export const faqs: Faq[] = [
 
 export const enquiryTypes = [
   { value: "find-space", label: "Find a warehouse" },
-  { value: "list-space", label: "List my warehouse" },
+ // { value: "list-space", label: "List my warehouse" },
   { value: "distribution", label: "Distribution" },
   { value: "manpower", label: "Manpower support" },
   { value: "capex", label: "CAPEX support" },
   { value: "partnership", label: "Partnership" },
-  { value: "careers", label: "Careers" },
+ // { value: "careers", label: "Careers" },
   { value: "media", label: "Media enquiry" },
-  { value: "other", label: "Something else" },
+  { value: "other", label: "Not listed above" },
 ] as const;
 
 export const serviceToEnquiry: Record<ServiceSlug, (typeof enquiryTypes)[number]["value"]> = {
@@ -469,7 +472,8 @@ export const nav = [
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Network", href: "/network" },
-  { label: "For Landlords", href: "/list-your-warehouse" },
+ // { label: "For Landlords", href: "/list-your-warehouse" },
   { label: "About", href: "/about" },
+ // { label: "Careers", href: "/careers" },
   { label: "FAQ", href: "/faq" },
 ];

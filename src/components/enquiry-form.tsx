@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, LoaderCircle, MailCheck } from "lucide-react";
 import { toast } from "sonner";
 import Link from "next/link";
+import { getJob } from "@/lib/careers";
 import { enquiryTypes, formCopy } from "@/lib/content";
 import { enquirySchema, type EnquiryInput } from "@/lib/enquiry-schema";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,7 @@ export type FormVariant = keyof typeof formCopy;
 
 interface EnquiryFormProps {
   defaultType?: string;
+  defaultMessage?: string;
   /** Which label set marketing wrote for this page. */
   variant?: FormVariant;
   className?: string;
@@ -76,7 +78,7 @@ function toLeadBody(data: EnquiryInput): URLSearchParams {
   );
 }
 
-export function EnquiryForm({ defaultType, variant = "general", className }: EnquiryFormProps) {
+export function EnquiryForm({ defaultType, defaultMessage = "", variant = "general", className }: EnquiryFormProps) {
   const copy = formCopy[variant];
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
@@ -88,6 +90,7 @@ export function EnquiryForm({ defaultType, variant = "general", className }: Enq
     resolver: zodResolver(enquirySchema),
     defaultValues: {
       type: isKnownType(defaultType) ? defaultType : "",
+      message: defaultMessage,
       consent: false,
       website: "",
     },
@@ -205,8 +208,9 @@ export function EnquiryForm({ defaultType, variant = "general", className }: Enq
   );
 }
 
-/** Reads `?type=` from the URL to pre-select the enquiry type. Wrap in <Suspense>. */
+/** Reads `?type=` to pre-select the enquiry type and `?role=` (a job slug) to pre-fill the message. Wrap in <Suspense>. */
 export function EnquiryFormFromQuery({ fallbackType, variant, className }: { fallbackType?: string; variant?: FormVariant; className?: string }) {
   const params = useSearchParams();
-  return <EnquiryForm defaultType={params.get("type") ?? fallbackType} variant={variant} className={className} />;
+  const job = getJob(params.get("role"));
+  return <EnquiryForm defaultType={params.get("type") ?? fallbackType} defaultMessage={job && `I would like to apply for: ${job.title}`} variant={variant} className={className} />;
 }

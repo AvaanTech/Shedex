@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "ShedEx",
     locale: "en_IN",
-    images: ["/logo.png"],
+    images: ["/shedex-logo.webp"],
   },
 };
 
