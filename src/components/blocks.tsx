@@ -60,16 +60,26 @@ export function MetricsBand({ items = metrics.slice(0, 4), tone = "light" }: { i
   );
 }
 
+const stepSurface = ["bg-sand/40", "bg-sand/75", "bg-sand", "bg-sand/40"];
+
 export function ProcessSteps() {
   return (
-    <ol className="grid gap-px overflow-hidden rounded-[1.75rem] bg-line sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="grid gap-5 sm:grid-cols-2">
       {processSteps.map((s, i) => (
-        <li key={s.title} className="group relative bg-paper p-7 transition-colors hover:bg-white sm:p-8">
-          <span className="font-display text-6xl leading-none text-sand transition-colors group-hover:text-copper/25">
+        <li
+          key={s.title}
+          className={cn(
+            "group flex min-h-[17rem] flex-col justify-between rounded-[1.75rem] p-8 transition-all duration-300 hover:shadow-[0_20px_50px_-35px_rgb(11_27_51/0.25)] sm:min-h-[19rem] sm:p-10",
+            stepSurface[i % stepSurface.length],
+          )}
+        >
+          <div>
+            <h3 className="text-xl font-semibold leading-snug text-ink sm:text-[1.45rem]">{s.title}</h3>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-[0.95rem]">{s.text}</p>
+          </div>
+          <span className="mt-10 font-display text-6xl leading-none text-copper-light/60 transition-colors duration-300 group-hover:text-copper/75 sm:text-7xl">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h3 className="mt-8 text-lg font-semibold text-ink">{s.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
         </li>
       ))}
     </ol>

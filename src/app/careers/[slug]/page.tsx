@@ -30,7 +30,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
     { title: "What you’ll do", items: job.responsibilities },
     { title: "What we’re looking for", items: job.requirements },
   ];
-  const mailHref = `mailto:${company.email}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
+  const mailHref = `mailto:${job.contactEmail ?? company.email}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
 
   return (
     <>

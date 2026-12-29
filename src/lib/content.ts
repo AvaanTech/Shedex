@@ -28,6 +28,7 @@ export const images = {
   ourstorysmall:"/images/our-story-small.webp",
   floor: "/images/man-power-support.webp",
   boxes: "/images/distribution.webp",
+  career:"/images/careers.webp",
   forklift: "/images/capex-support.webp",
   engineer: "/images/engineer.jpg",
   port: "/images/warehouse-space-for-enterprise.webp",
@@ -244,7 +245,7 @@ export const audiences: Audience[] = [
     text: "For logistics service providers, ShedEx helps you find warehouse space in key locations, with staffing and distribution support to serve your clients efficently.",
     benefits: ["Warehouses in key logistics locations ", "Flexible space options", "Staffing and distribution support"],
     image: images.parcel,
-    cta: { label: "Scale your fulfilment", href: "/contact?type=find-space" },
+    cta: { label: "Find Warehouse Space", href: "/contact?type=find-space" },
   },
   /* {
     id: "landlords",
@@ -260,19 +261,19 @@ export const audiences: Audience[] = [
 ];
 
 export const metrics = [
-  { value: 5000, suffix: "+", label: "Warehouses listed" },
+  { value: 35, suffix: "+", label: "Warehouses listed" },
   { value: 50, suffix: "+", label: "Cities covered" },
   { value: 500, suffix: "+", label: "Pincodes served" },
   { value: 98, suffix: "%", label: "Customer satisfaction" },
-  { value: 2000, suffix: "+", label: "Manpower strength" },
-  { value: 150, suffix: "+", label: "Distribution installations" },
-  { value: 300, suffix: "+", label: "Clients served" },
+  { value: 100, suffix: "+", label: "Manpower strength" },
+  { value: 100, suffix: "+", label: "Distribution installations" },
+  { value: 10, suffix: "+", label: "Clients served" },
 ] as const;
 
 export interface City {
   name: string;
   /** TODO(marketing): counts flagged "to confirm" in the Network doc. */
-  warehouses: number;
+ // warehouses: number;
   /** Network page copy. */
   note: string;
   /** Homepage copy (marketing wrote different lines for the same city there). */
@@ -283,27 +284,31 @@ export interface City {
 export const cities: City[] = [
   {
     name: "Mumbai",
-    warehouses: 1200,
     note: "A major commercial hub with an established logistics network.",
     homeNote: "A major commercial centre with an established logistics network",
     image: "/images/city-mumbai.webp",
   },
   {
     name: "Delhi NCR",
-    warehouses: 800,
     note: "A major business hub with strong road and rail connectivity.",
     homeNote: "A major logistics market in northern India, with strong road and rail connectivity",
     image: "/images/city-delhi.webp",
   },
   {
     name: "Kolkata",
-    warehouses: 800,
     note: "A key trade gateway to eastern and northeastern India.",
     image: "/images/city-kolkata.webp",
   },
-  { name: "Bengaluru", warehouses: 600, note: "A growing hub for e-commerce, retail and technology.", image: "/images/city-bengaluru.webp" },
-  { name: "Chennai", warehouses: 550, note: "A major port city with a strong automotive and industrial base.", image: "/images/city-chennai.webp" },
-  { name: "Pune", warehouses: 550, note: "A leading manufacturing hub with access to Mumbai’s ports.", image: "/images/city-pune.webp" },
+  { name: "Bengaluru",  note: "A growing hub for e-commerce, retail and technology.", image: "/images/city-bengaluru.webp" },
+  { name: "Chennai",  note: "A major port city with a strong automotive and industrial base.", image: "/images/city-chennai.webp" },
+  { name: "Pune",  note: "A leading manufacturing hub with access to Mumbai’s ports.", image: "/images/city-pune.webp" },
+  { name: "Hosur", note: "An industrial hub near Bengaluru, known for automotive and electronics manufacturing.", image:"/images/hosur.webp" },
+  { name: "Hubli", note: "A key trade centre in North Karnataka along the Bengaluru–Pune corridor.", image:"/images/hubli.webp" },
+  { name: "Bhubaneswar", note: "Odisha’s capital, with access to Paradip Port and eastern markets.", image:"/images/bhubaneswar.webp" },
+  { name: "Hyderabad", note: "A major South Indian hub for pharmaceuticals and distribution.", image:"/images/hyderabad.webp" },
+  { name: "Lucknow", note: "Uttar Pradesh’s capital and a growing consumer market.", image:"/images/lucknow.webp" },
+  { name: "Jaipur", note: "A key trade centre along the Delhi–Mumbai corridor.", image:"/images/jaipur.webp" },
+
 ];
 
 /** Network page: cities added by marketing without warehouse counts or photos. */
@@ -476,4 +481,19 @@ export const nav = [
   { label: "About", href: "/about" },
  // { label: "Careers", href: "/careers" },
   { label: "FAQ", href: "/faq" },
+];
+
+export interface MarqueeItem {
+  name: string;
+  /** Image path under /public (e.g. "/images/partner-1.webp"). Leave empty to show a placeholder slot. */
+  image: string;
+}
+
+/** Auto-scrolling strip shown above the footer on the Home and About pages. Add your image paths here. */
+export const marqueeItems: MarqueeItem[] = [
+  { name: "Image 4", image: "/images/herbalife.webp" },
+  { name: "Image 2", image: "/images/flipkart.webp" },
+  { name: "Image 3", image: "/images/ekart.webp" },
+  { name: "Image 1", image: "/images/avaan.webp" },
+  
 ];

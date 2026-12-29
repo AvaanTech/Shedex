@@ -3,19 +3,31 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { cities } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { CountUp } from "./count-up";
 import { Reveal } from "./reveal";
 
 /** Horizontally scrollable, scroll-snap carousel of key city cards. */
-export function CityCarousel({ limit, homeNotes = false }: { limit?: number; homeNotes?: boolean }) {
+export function CityCarousel({
+  limit,
+  homeNotes = false,
+  autoScrollMs = 3500,
+}: {
+  limit?: number;
+  homeNotes?: boolean;
+  /** Interval between automatic slide advances in ms; set to 0 to disable. */
+  autoScrollMs?: number;
+}) {
   const list = limit ? cities.slice(0, limit) : cities;
   const trackRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [stopCount, setStopCount] = useState(list.length);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(list.length > 1);
+  const [paused, setPaused] = useState(false);
 
   const getStep = useCallback(() => {
     const el = trackRef.current;
@@ -34,7 +46,9 @@ export function CityCarousel({ limit, homeNotes = false }: { limit?: number; hom
     setStopCount(count);
     setCanPrev(el.scrollLeft > 4);
     setCanNext(el.scrollLeft < maxScroll - 4);
-    setActive(step > 0 ? Math.min(count - 1, Math.round(el.scrollLeft / step)) : 0);
+    setActive(
+      step > 0 ? Math.min(count - 1, Math.round(el.scrollLeft / step)) : 0,
+    );
   }, [getStep]);
 
   useEffect(() => {
@@ -46,16 +60,40 @@ export function CityCarousel({ limit, homeNotes = false }: { limit?: number; hom
     return () => ro.disconnect();
   }, [sync]);
 
-  const scrollToStop = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(stopCount - 1, index));
-    el.scrollTo({ left: clamped * getStep(), behavior: "smooth" });
-  };
+  const scrollToStop = useCallback(
+    (index: number) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const clamped = Math.max(0, Math.min(stopCount - 1, index));
+      el.scrollTo({ left: clamped * getStep(), behavior: "smooth" });
+    },
+    [getStep, stopCount],
+  );
+
+  useEffect(() => {
+    if (reduce || paused || autoScrollMs <= 0 || stopCount <= 1) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      scrollToStop((active + 1) % stopCount);
+    }, autoScrollMs);
+    return () => window.clearInterval(timer);
+  }, [active, autoScrollMs, paused, reduce, scrollToStop, stopCount]);
 
   return (
     <Reveal>
-      <div role="region" aria-roledescription="carousel" aria-label="Cities we serve">
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Cities we serve"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocusCapture={() => setPaused(true)}
+        onBlurCapture={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+        }}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+      >
         <div
           ref={trackRef}
           onScroll={sync}
@@ -73,14 +111,21 @@ export function CityCarousel({ limit, homeNotes = false }: { limit?: number; hom
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 85vw"
                 className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" aria-hidden />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"
+                aria-hidden
+              />
               <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                <p className="font-display text-5xl tracking-tight">
+                {/*                <p className="font-display text-5xl tracking-tight">
                   <CountUp value={c.warehouses} suffix="+" />
                 </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">Warehouses</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">
+                  Warehouses
+                </p>*/}
                 <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
-                <p className="mt-1 text-sm text-white/70">{(homeNotes && c.homeNote) || c.note}</p>
+                <p className="mt-1 text-sm text-white/70">
+                  {(homeNotes && c.homeNote) || c.note}
+                </p>
               </div>
             </article>
           ))}
@@ -88,7 +133,11 @@ export function CityCarousel({ limit, homeNotes = false }: { limit?: number; hom
 
         {stopCount > 1 && (
           <div className="mt-6 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2" role="group" aria-label="Carousel pagination">
+            <div
+              className="flex items-center gap-2"
+              role="group"
+              aria-label="Carousel pagination"
+            >
               {Array.from({ length: stopCount }).map((_, i) => (
                 <button
                   key={i}
@@ -98,7 +147,9 @@ export function CityCarousel({ limit, homeNotes = false }: { limit?: number; hom
                   aria-current={i === active ? "true" : undefined}
                   className={cn(
                     "h-2 rounded-full transition-all duration-300",
-                    i === active ? "w-8 bg-ink" : "w-2 bg-ink/20 hover:bg-ink/40",
+                    i === active
+                      ? "w-8 bg-ink"
+                      : "w-2 bg-ink/20 hover:bg-ink/40",
                   )}
                 />
               ))}

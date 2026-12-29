@@ -14,6 +14,8 @@ export interface Job {
   /** Years of experience, inclusive. */
   experience: { min: number; max: number };
   isNew?: boolean;
+  /** Optional HR contact email overriding `company.email`. */
+  contactEmail?: string;
   summary: string;
   responsibilities: string[];
   requirements: string[];
@@ -21,6 +23,42 @@ export interface Job {
 
 /** TODO(HR): roles come from the design reference; confirm each one, and its drafted responsibilities and requirements, before launch. */
 export const jobs: Job[] = [
+  {
+    slug: "team-lead-hub-operations-in-charge",
+    title: "Team Lead / Hub Operations In-Charge",
+    department: "Logistics & Operations",
+    icon: "boxes",
+    locations: ["Red Hills, Chennai"],
+    employmentType: "Full-Time",
+    experience: { min: 0, max: 2 },
+    isNew: true,
+    contactEmail: "hr@shedex.in",
+    summary:
+      "ShedEx is looking for a proactive and organised Team Lead / Hub Operations In-Charge to oversee daily hub and warehouse operations, ensure the smooth movement of shipments, supervise operational teams, and maintain efficiency across logistics activities.",
+    responsibilities: [
+      "Manage daily hub and warehouse operations to ensure smooth and efficient workflows.",
+      "Oversee inbound and outbound shipment activities.",
+      "Ensure timely pickup, sorting, dispatch, and delivery of shipments.",
+      "Supervise warehouse staff and assign daily operational tasks.",
+      "Track shipment status, maintain inventory accuracy, and monitor operational reports.",
+      "Coordinate with transport vendors, delivery teams, and clients to ensure seamless operations.",
+      "Ensure compliance with company SOPs and workplace safety standards.",
+      "Address shipment delays, operational challenges, and customer escalations effectively.",
+      "Monitor daily KPIs, team productivity, and operational turnaround times.",
+      "Manage staff attendance, shift schedules, and workforce planning.",
+      "Maintain accurate documentation and prepare daily MIS reports.",
+      "Identify opportunities to optimise costs and improve operational processes.",
+    ],
+    requirements: [
+      "Experience in logistics, warehouse management, or hub operations.",
+      "Strong team management, coordination, and leadership skills.",
+      "Understanding of first-mile, middle-mile, and last-mile logistics operations.",
+      "Good communication, organisational, and problem-solving abilities.",
+      "Proficiency in Microsoft Excel and MIS reporting.",
+      "Ability to work in a fast-paced environment and meet operational targets.",
+      "Graduate in any discipline.",
+    ],
+  },
   {
     slug: "customer-service-associate",
     title: "Customer Service Associate (CSA)",
@@ -44,52 +82,6 @@ export const jobs: Job[] = [
       "Comfortable working with everyday office software",
     ],
   },
-  {
-    slug: "company-secretary",
-    title: "Company Secretary (CS) – Listed Company Compliance",
-    department: "Legal & Secretarial",
-    icon: "scale",
-    locations: ["Hyderabad"],
-    employmentType: "Full-Time",
-    experience: { min: 1, max: 2 },
-    isNew: true,
-    summary:
-      "We are looking for an experienced and qualified Company Secretary (CS) with hands-on experience in listed company compliance.",
-    responsibilities: [
-      "Manage statutory filings, registers and records",
-      "Prepare notices, agendas and minutes for board and general meetings",
-      "Track listed-company compliance and disclosure deadlines",
-      "Coordinate with auditors, regulators and advisers",
-    ],
-    requirements: [
-      "Qualified Company Secretary",
-      "Hands-on experience in listed company compliance",
-      "Strong drafting skills and attention to detail",
-    ],
-  },
-  {
-    slug: "junior-faculty-logistics",
-    title: "Junior Faculty – Logistics & Supply Chain Management",
-    department: "Academics / Training",
-    icon: "graduation",
-    locations: ["Mathura", "Ahmedabad", "Gandhinagar"],
-    employmentType: "Full-Time",
-    experience: { min: 2, max: 3 },
-    isNew: true,
-    summary:
-      "We are seeking a knowledgeable and passionate Junior Faculty member in Logistics & Supply Chain Management to deliver high-quality, practical teaching.",
-    responsibilities: [
-      "Deliver classroom sessions on logistics and supply chain topics",
-      "Prepare lesson plans, case studies and assessments",
-      "Mentor students and track their progress",
-      "Keep course material aligned with industry practice",
-    ],
-    requirements: [
-      "Sound knowledge of logistics and supply chain management",
-      "Confident presentation and classroom skills",
-      "Teaching, training or relevant industry experience",
-    ],
-  },
 ];
 
 export const getJob = (slug: string | null | undefined): Job | undefined => jobs.find((j) => j.slug === slug);
@@ -108,15 +100,15 @@ export const experienceBands = [
 ] as const;
 
 export const careerHighlights = [
-  { title: "Great People", text: "Collaborative teams that inspire.", icon: "users" },
-  { title: "Fast Growth", text: "Grow your career with speed and scale.", icon: "trending" },
-  { title: "Purpose Driven", text: "Your work creates real impact every day.", icon: "target" },
+  { title: "Great People", text: "Work with a supportive team that learns and grows together.", icon: "users" },
+  { title: "Room To Grow", text: "Take on greater responsibilities as ShedEx grows.", icon: "trending" },
+  { title: "Meaningful work", text: " Help businesses across India find the warehouse space they need.", icon: "target" },
 ] as const;
 
 export const careerValues = [
-  { title: "Innovation Every Day", text: "Solve real problems with technology and creativity.", icon: "lightbulb" },
-  { title: "Career Acceleration", text: "Clear growth paths and mentorship to help you rise.", icon: "trending" },
-  { title: "Ownership Culture", text: "Take ownership, make decisions, create impact.", icon: "target" },
-  { title: "Wellbeing First", text: "We care for your physical, mental and emotional health.", icon: "heart" },
-  { title: "Diverse & Inclusive", text: "Different backgrounds. One shared vision.", icon: "users" },
+  { title: "Solve real problems", text: "Tackle the everyday challenges businesses face when finding and managing warehouses.", icon: "lightbulb" },
+  { title: "Grow with guidance", text: " Learn from experienced colleagues and develop your skills with clear goals.", icon: "trending" },
+  { title: "Own your work", text: "Make decisions, follow through and see the results.", icon: "target" },
+  { title: "Your wellbeing matters", text: "Your wellbeing mattersWe support your health and encourage a healthy work-life balance.", icon: "heart" },
+  { title: "Everyone belongs", text: "People from different backgrounds working towards a shared goal.", icon: "users" },
 ] as const;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Check, Eye, Quote, Target } from "lucide-react";
 import { careerPerks, images, leadership } from "@/lib/content";
+import { LogoMarquee } from "@/components/logo-marquee";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { ButtonLink, Container, SectionHeading } from "@/components/ui";
@@ -231,6 +232,8 @@ export default function AboutPage() {
           </Reveal>
         </Container>
       </section>
+
+      <LogoMarquee />
     </>
   );
 }

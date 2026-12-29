@@ -14,17 +14,42 @@ import {
   Warehouse,
   Wind,
 } from "lucide-react";
-import { audiences, faqs, headline, homeCityList, images, metrics, services } from "@/lib/content";
+import {
+  audiences,
+  faqs,
+  headline,
+  homeCityList,
+  images,
+  metrics,
+  services,
+} from "@/lib/content";
 import { AudienceTabs } from "@/components/audience-tabs";
-import { CityGrid, MetricsBand, PillarsGrid, ProcessSteps, RecommendedServices, ServiceCard } from "@/components/blocks";
+import {
+  CityGrid,
+  MetricsBand,
+  PillarsGrid,
+  ProcessSteps,
+  RecommendedServices,
+  ServiceCard,
+} from "@/components/blocks";
 import { CountUp } from "@/components/count-up";
 import { EnquirySection } from "@/components/enquiry-section";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { LogoMarquee } from "@/components/logo-marquee";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
+import {
+  ButtonLink,
+  Container,
+  Eyebrow,
+  SectionHeading,
+} from "@/components/ui";
 
 /** Homepage tabs use the homepage copy where marketing wrote one; otherwise the Solutions copy. */
-const homeAudiences = audiences.map((a) => ({ ...a, title: a.homeTitle ?? a.title, text: a.homeText ?? a.text }));
+const homeAudiences = audiences.map((a) => ({
+  ...a,
+  title: a.homeTitle ?? a.title,
+  text: a.homeText ?? a.text,
+}));
 const landlords = audiences.find((a) => a.id === "landlords");
 
 /** Moved here from the Solutions page. */
@@ -40,33 +65,56 @@ const standards = [
 function Hero() {
   return (
     <section className="grain relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-ink pb-14 pt-32 text-white sm:pb-20">
-      <Image src={images.hero} alt="Long aisle of high-bay warehouse racking" fill priority sizes="100vw" className="-z-20 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/30" aria-hidden />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 to-transparent" aria-hidden />
+      <Image
+        src={images.hero}
+        alt="Long aisle of high-bay warehouse racking"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-20 object-cover"
+      />
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/75 to-ink/30"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 to-transparent"
+        aria-hidden
+      />
 
       <Container className="grid items-end gap-12 lg:grid-cols-[1.4fr_0.6fr]">
         <Reveal>
-          <Eyebrow tone="light">One connected platform for warehousing in India</Eyebrow>
+          <Eyebrow tone="light">
+            One connected platform for warehousing in India
+          </Eyebrow>
           <h1 className="mt-6 font-display text-[clamp(2.6rem,1.1rem+5vw,5.75rem)] leading-[0.95] tracking-[-0.025em] text-balance">
             {headline[0]}
             <br />
             <span className="italic text-gold">{headline[1]}</span>
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Find warehouse space and access manpower and distribution support on one connected platform
+            Find warehouse space and access manpower and distribution support on
+            one connected platform
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/contact?type=find-space" variant="light">Find warehouse space</ButtonLink>
-         {/* // <ButtonLink href="/list-your-warehouse" variant="outline-light">List your warehouse</ButtonLink> */}
+            <ButtonLink href="/contact?type=find-space" variant="light">
+              Find warehouse space
+            </ButtonLink>
+            {/* // <ButtonLink href="/list-your-warehouse" variant="outline-light">List your warehouse</ButtonLink> */}
           </div>
         </Reveal>
 
         <Reveal delay={0.2} className="hidden lg:block">
           <div className="rounded-[1.75rem] border border-white/15 bg-white/10 p-7 shadow-2xl backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.2em] text-white/60">Live network</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-white/60">
+              Live network
+            </p>
             <dl className="mt-6 space-y-6">
               {metrics.slice(0, 3).map((m) => (
-                <div key={m.label} className="flex items-end justify-between gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                <div
+                  key={m.label}
+                  className="flex items-end justify-between gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0"
+                >
                   <dt className="text-sm text-white/70">{m.label}</dt>
                   <dd className="font-display text-4xl">
                     <CountUp value={m.value} suffix={m.suffix} />
@@ -79,7 +127,8 @@ function Hero() {
       </Container>
 
       <Container className="mt-14 flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-white/50">
-        <ArrowDown className="size-4 animate-bounce" aria-hidden /> Scroll to explore
+        <ArrowDown className="size-4 animate-bounce" aria-hidden /> Scroll to
+        explore
       </Container>
     </section>
   );
@@ -98,29 +147,53 @@ function TwoPaths() {
     },
   ];
   return (
-    <section className="py-24 sm:py-32">  
+    <section className="py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="Built for both sides of warehousing"
-          title={<>Connecting businesses with warehouse space and <span className="italic text-copper">support solutions</span></>}
+          eyebrow="YOUR WAREHOUSING PARTNER"
+          title={
+            <>
+              Connecting businesses with warehouse space and{" "}
+              <span className="italic text-copper">support solutions</span>
+            </>
+          }
         />
         <div className="mt-14 grid grid-cols-1 gap-5">
           {paths.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.1}>
-              <Link href={p.href} className="group grid h-full overflow-hidden rounded-[2rem] border border-line bg-white sm:grid-cols-[1fr_0.85fr] lg:min-h-[420px]">
+              <Link
+                href={p.href}
+                className="group grid h-full overflow-hidden rounded-[2rem] border border-line bg-white sm:grid-cols-[1fr_0.85fr] lg:min-h-[420px]"
+              >
                 <div className="flex flex-col p-8 sm:p-10 lg:p-14">
                   <span className="grid size-12 place-items-center rounded-2xl bg-sand text-copper">
                     <p.icon className="size-5" aria-hidden />
                   </span>
-                  <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-muted">{p.kicker}</p>
-                  <h3 className="mt-2 font-display text-4xl text-ink">{p.title}</h3>
-                  <p className="mt-4 max-w-lg flex-1 leading-relaxed text-muted">{p.text}</p>
+                  <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+                    {p.kicker}
+                  </p>
+                  <h3 className="mt-2 font-display text-4xl text-ink">
+                    {p.title}
+                  </h3>
+                  <p className="mt-4 max-w-lg flex-1 leading-relaxed text-muted">
+                    {p.text}
+                  </p>
                   <span className="mt-8 inline-flex items-center gap-2 font-semibold text-ink group-hover:text-copper">
-                    {p.cta} <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                    {p.cta}{" "}
+                    <ArrowUpRight
+                      className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
                   </span>
                 </div>
                 <div className="relative min-h-64 overflow-hidden sm:min-h-80">
-                  <Image src={p.image} alt="" fill sizes="(min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105" />
+                  <Image
+                    src={p.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
+                  />
                 </div>
               </Link>
             </Reveal>
@@ -141,7 +214,9 @@ function ServicesBento() {
             title="Warehouse space and essential operational support, all in one place."
             intro="Find warehouse space and access the operational support you need, including manpower, distribution and CAPEX support."
           />
-          <ButtonLink href="/services" variant="ghost" className="shrink-0">All services</ButtonLink>
+          <ButtonLink href="/services" variant="ghost" className="shrink-0">
+            All services
+          </ButtonLink>
         </div>
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
           {services.map((s, i) => (
@@ -159,7 +234,10 @@ function HowItWorks() {
   return (
     <section className="pb-24 sm:pb-32">
       <Container>
-        <SectionHeading eyebrow="How it works" title="From requirement to move-in, made simple." />
+        <SectionHeading
+          eyebrow="How it works"
+          title="From requirement to move-in, made simple."
+        />
         <Reveal className="mt-14">
           <ProcessSteps />
         </Reveal>
@@ -191,7 +269,10 @@ function Numbers() {
   return (
     <section className="py-24 sm:py-32">
       <Container>
-        <SectionHeading eyebrow="ShedEx in numbers" title="Scale you can build on." />
+        <SectionHeading
+          eyebrow="ShedEx in numbers"
+          title="Scale you can build on."
+        />
         <Reveal className="mt-14 space-y-5">
           <MetricsBand items={metrics.slice(0, 4)} />
           <MetricsBand items={metrics.slice(4)} />
@@ -201,13 +282,18 @@ function Numbers() {
   );
 }
 
-{ }
+{
+}
 
 function WhyShedex() {
   return (
     <section className="bg-sand/50 py-24 sm:py-32">
       <Container>
-        <SectionHeading align="center" eyebrow="Why choose ShedEx" title="Why businesses choose ShedEx" />
+        <SectionHeading
+          align="center"
+          eyebrow="Why choose ShedEx"
+          title="Why businesses choose ShedEx"
+        />
         <div className="mt-14">
           <PillarsGrid />
         </div>
@@ -221,7 +307,7 @@ function ForOwners() {
   if (!landlords) return null;
   return (
     <section className="py-24 sm:py-32">
-       {/* <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      {/* <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal>
           <Eyebrow>For warehouse owners</Eyebrow>
           <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">{landlords.title}</h2>
@@ -245,7 +331,7 @@ function ForOwners() {
           </div>
         </Reveal> 
       </Container> */}
-    </section> 
+    </section>
   );
 }
 
@@ -274,7 +360,8 @@ function ShedexStandard() {
   );
 }
 
-{/* function FaqPreview() {
+{
+  /* function FaqPreview() {
   return (
     <section className="border-t border-line py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -291,7 +378,8 @@ function ShedexStandard() {
       </Container>
     </section>
   );
-}*/}
+}*/
+}
 
 export default function HomePage() {
   return (
@@ -302,11 +390,12 @@ export default function HomePage() {
       <HowItWorks />
       <WhoWeServe />
       <Numbers />
- {/*    <NetworkTeaser/> */}
+      {/*    <NetworkTeaser/> */}
       <WhyShedex />
       <ForOwners />
       <ShedexStandard />
-    {/*  <FaqPreview /> */}
+      {/*  <FaqPreview /> */}
+      <LogoMarquee />
       <EnquirySection />
     </>
   );
