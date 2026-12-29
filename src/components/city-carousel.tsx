@@ -1,23 +1,108 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useReducedMotion } from "motion/react";
-import { cities } from "@/lib/content";
-import { cn } from "@/lib/utils";
-import { CountUp } from "./count-up";
+import { motion } from "motion/react";
+// Kept commented for the manual scroll-snap carousel below:
+// import { useCallback, useEffect, useRef, useState } from "react";
+// import { ChevronLeft, ChevronRight } from "lucide-react";
+// import { useReducedMotion } from "motion/react";
+// import { cn } from "@/lib/utils";
+// import { CountUp } from "./count-up";
+import { cities, type City } from "@/lib/content";
 import { Reveal } from "./reveal";
 
-/** Horizontally scrollable, scroll-snap carousel of key city cards. */
+function CityTrack({
+  items,
+  homeNotes,
+  hidden = false,
+}: {
+  items: City[];
+  homeNotes: boolean;
+  hidden?: boolean;
+}) {
+  return (
+    <div
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-stretch gap-5 pr-5"
+    >
+      {items.map((c) => (
+        <article
+          key={`${c.name}-${hidden ? "dup" : "orig"}`}
+          className="group relative aspect-[4/5] w-[17rem] shrink-0 overflow-hidden rounded-[1.75rem] bg-ink sm:aspect-[4/4.6] sm:w-[21rem] lg:w-[23rem]"
+        >
+          <Image
+            src={c.image}
+            alt={hidden ? "" : `${c.name} cityscape`}
+            fill
+            sizes="(min-width: 1024px) 368px, (min-width: 640px) 336px, 272px"
+            className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-105"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent"
+            aria-hidden
+          />
+          <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+            {/*                <p className="font-display text-5xl tracking-tight">
+              <CountUp value={c.warehouses} suffix="+" />
+            </p>
+            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">
+              Warehouses
+            </p>*/}
+            <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
+            <p className="mt-1 text-sm text-white/70">
+              {(homeNotes && c.homeNote) || c.note}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** Seamless, continuous auto-looping carousel of key city cards (no arrows, steps, or edge fade). */
 export function CityCarousel({
+  limit,
+  homeNotes = false,
+  duration = 80,
+}: {
+  limit?: number;
+  homeNotes?: boolean;
+  /** Duration in seconds for one full seamless loop. */
+  duration?: number;
+}) {
+  const list = limit ? cities.slice(0, limit) : cities;
+  if (list.length === 0) return null;
+
+  return (
+    <Reveal>
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Cities we serve"
+        className="overflow-hidden rounded-[1.75rem]"
+      >
+        <motion.div
+          className="flex w-max select-none"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration, ease: "linear", repeat: Infinity }}
+        >
+          <CityTrack items={list} homeNotes={homeNotes} />
+          <CityTrack items={list} homeNotes={homeNotes} hidden />
+        </motion.div>
+      </div>
+    </Reveal>
+  );
+}
+
+/*
+// Previous manual scroll-snap carousel with arrows and pagination steps:
+export function CityCarouselWithControls({
   limit,
   homeNotes = false,
   autoScrollMs = 3500,
 }: {
   limit?: number;
   homeNotes?: boolean;
-  /** Interval between automatic slide advances in ms; set to 0 to disable. */
   autoScrollMs?: number;
 }) {
   const list = limit ? cities.slice(0, limit) : cities;
@@ -116,12 +201,6 @@ export function CityCarousel({
                 aria-hidden
               />
               <div className="absolute inset-x-0 bottom-0 p-7 text-white">
-                {/*                <p className="font-display text-5xl tracking-tight">
-                  <CountUp value={c.warehouses} suffix="+" />
-                </p>
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gold">
-                  Warehouses
-                </p>*/}
                 <h3 className="mt-5 text-2xl font-semibold">{c.name}</h3>
                 <p className="mt-1 text-sm text-white/70">
                   {(homeNotes && c.homeNote) || c.note}
@@ -181,3 +260,4 @@ export function CityCarousel({
     </Reveal>
   );
 }
+*/
