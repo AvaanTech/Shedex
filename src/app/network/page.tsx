@@ -16,7 +16,7 @@ export default function NetworkPage() {
     <>
       <PageHero
         title={<>A nationwide warehouse network, <span className="italic text-gold">built city by city.</span></>}
-        intro="Explore 5,000+ listed warehouses across 50+ cities and 500+ PIN codes."
+        intro="Explore warehouse space across India's major cities and logistics hubs."
         image={images.containersDark}
         crumbs={[{ label: "Network" }]}
       />
@@ -33,23 +33,12 @@ export default function NetworkPage() {
         <Container>
           <SectionHeading
             eyebrow="Cities we serve"
-            title="Explore our key markets."
+            title="Our Warehouse Locations."
             intro="Explore available warehouses in key cities, with on-ground teams supporting site visits, verification and landlord coordination."
           />
           <div className="mt-10">
             <CityCarousel />
           </div>
-         {/* <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {moreCities.map((c, i) => (
-              <li key={c.name}>
-                <Reveal delay={(i % 3) * 0.06} className="h-full rounded-[1.5rem] border border-line bg-white p-7">
-                  <MapPin className="size-5 text-copper" aria-hidden />
-                  <h3 className="mt-4 text-xl font-semibold text-ink">{c.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{c.note}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ul>*/}
         </Container>
       </section>
 

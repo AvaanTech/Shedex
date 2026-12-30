@@ -2,11 +2,10 @@
 
 import { useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { BriefcaseBusiness, Check, Clock, MapPin, X } from "lucide-react";
-import { applyHref, formatExperience, type Job } from "@/lib/careers";
-import { company } from "@/lib/content";
+import { BriefcaseBusiness, Check, Clock, GraduationCap, MapPin, X } from "lucide-react";
+import { formatExperience, getContactEmail, type Job } from "@/lib/careers";
+import { ApplyMenu } from "./apply-menu";
 import { icons } from "./icons";
-import { ButtonLink } from "./ui";
 
 interface JobDetailsModalProps {
   job: Job | null;
@@ -43,10 +42,11 @@ export function JobDetailsModal({ job, onClose }: JobDetailsModalProps) {
     ? [
         { icon: MapPin, label: "Location", value: job.locations.join(" / ") },
         { icon: BriefcaseBusiness, label: "Employment type", value: job.employmentType },
-        { icon: Clock, label: "Experience", value: formatExperience(job.experience) },
+        { icon: Clock, label: "Experience", value: `${formatExperience(job.experience)} preferred` },
+        ...(job.qualification ? [{ icon: GraduationCap, label: "Qualification", value: job.qualification }] : []),
       ]
     : [];
-  const contactEmail = job ? (job.contactEmail ?? company.email) : company.email;
+  const contactEmail = job ? getContactEmail(job) : "";
   const mailHref = job ? `mailto:${contactEmail}?subject=${encodeURIComponent(`Application: ${job.title}`)}` : "";
 
   return (
@@ -126,7 +126,7 @@ export function JobDetailsModal({ job, onClose }: JobDetailsModalProps) {
 
               {job.responsibilities.length > 0 && (
                 <div className="mt-7">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink">Responsibilities</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink">Key responsibilities</h3>
                   <ul className="mt-3 space-y-2.5">
                     {job.responsibilities.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
@@ -140,7 +140,7 @@ export function JobDetailsModal({ job, onClose }: JobDetailsModalProps) {
 
               {job.requirements.length > 0 && (
                 <div className="mt-7">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink">Requirements</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink">Required skills &amp; qualifications</h3>
                   <ul className="mt-3 space-y-2.5">
                     {job.requirements.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
@@ -151,6 +151,17 @@ export function JobDetailsModal({ job, onClose }: JobDetailsModalProps) {
                   </ul>
                 </div>
               )}
+
+              <div className="mt-7">
+                <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-ink">How to apply</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                  Interested candidates can share their updated resumes at{" "}
+                  <a href={mailHref} className="font-semibold text-copper hover:underline">
+                    {contactEmail}
+                  </a>
+                  . Join ShedEx and be part of a team working to make warehousing and logistics operations more efficient.
+                </p>
+              </div>
             </div>
 
             {/* Footer */}
@@ -161,9 +172,7 @@ export function JobDetailsModal({ job, onClose }: JobDetailsModalProps) {
                   {contactEmail}
                 </a>
               </p>
-              <ButtonLink href={applyHref(job)} variant="copper">
-                Apply Now
-              </ButtonLink>
+              <ApplyMenu job={job} className="ml-auto" />
             </div>
           </motion.div>
         </motion.div>

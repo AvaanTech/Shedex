@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, Eye, Quote, Target } from "lucide-react";
-import { careerPerks, images, leadership } from "@/lib/content";
+import { Eye, Quote, Target } from "lucide-react";
+import { images } from "@/lib/content";
 import { LogoMarquee } from "@/components/logo-marquee";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { ButtonLink, Container, SectionHeading } from "@/components/ui";
+import { Container, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -40,14 +40,13 @@ export default function AboutPage() {
             />
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
               <p>
-                At ShedEx, we are redefining the warehousing landscape —
-                connecting businesses with storage that fits their needs, and
-                giving property owners a seamless way to rent out their spaces.
+                ShedEx is redefining warehousing in India by providing
+                businesses with warehouse space suited to their requirements,
+                supported by essential operational services.
               </p>
               <p>
-                Whether you’re a small business needing a modest unit, an
-                enterprise needing vast high-capacity space, or a landlord
-                looking to reach a broader tenant base, ShedEx simplifies the
+                Whether a business requires a compact storage unit or large,
+                high-capacity space, ShedEx ensures a simple and efficient
                 process from start to finish.
               </p>
             </div>
@@ -147,89 +146,18 @@ export default function AboutPage() {
               Over the years, while working in operations at Amazon, RIVIGO, and
               most recently Delhivery, I encountered the same challenge
               repeatedly: finding the right warehouse in India takes too much
-              time and effort. That's why we started ShedEx. We envisioned one
-              platform where businesses could search by PIN code, find warehouse
-              space that meets their needs, and access manpower, equipment,
-              technology, and distribution support. Our goal is simple: to be a
-              warehousing partner you can trust, offering clear terms, flexible
-              options, and dependable service.
+              time and effort. That&apos;s why we started ShedEx. We envisioned
+              one platform where businesses could search by PIN code, find
+              warehouse space that meets their needs, and access manpower,
+              equipment, technology, and distribution support. Our goal is
+              simple: to be a warehousing partner you can trust, offering clear
+              terms, flexible options, and dependable service.
             </p>
             <p className="mt-8 font-semibold text-ink">
               Aditya Swain{" "}
               <span className="font-normal text-muted">· Founder</span>
             </p>
           </div>
-        </Container>
-      </section>
-
-      {/* Team (initials until real headshots are supplied) */}
-     {/* <section className="py-24 sm:py-32">
-        <Container>
-          <SectionHeading
-            eyebrow="Leadership"
-            title="Meet the team behind ShedEx."
-            intro="Our team brings extensive warehousing experience and dedicated support to every customer we serve."
-          />
-          <ul className="mt-14 grid grid-cols-2 gap-5">
-            {leadership.map((m, i) => (
-              <li key={m.name}>
-                <Reveal delay={i * 0.06}>
-                  <div
-                    className="grid aspect-[3/4] place-items-center sm:aspect-[4/3] rounded-[1.5rem] bg-sand font-display text-6xl text-copper"
-                    aria-hidden
-                  >
-                    {m.name
-                      .split(" ")
-                      .map((w) => w[0])
-                      .join("")}
-                  </div>
-                  <h3 className="mt-4 font-semibold text-ink">{m.name}</h3>
-                  <p className="text-sm text-muted">{m.role}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-      */}
-
-      {/* Careers */}
-      <section
-        id="careers"
-        className="scroll-mt-20 border-t border-line py-24 sm:py-32"
-      >
-        <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading
-              eyebrow="Careers"
-              title="Help shape the future of warehousing and logistics."
-              intro="Join us in making warehouse discovery and access simpler. We welcome fresh ideas, relevant skills and a collaborative approach."
-            />
-            <ul className="mt-8 space-y-3">
-              {careerPerks.map((p) => (
-                <li
-                  key={p}
-                  className="flex items-center gap-3 font-medium text-ink"
-                >
-                  <Check className="size-4 text-copper" aria-hidden /> {p}
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/careers" className="mt-10">
-              Explore careers
-            </ButtonLink>
-          </div>
-          <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-              <Image
-                src={images.office}
-                alt="ShedEx team collaborating in the office"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
         </Container>
       </section>
 

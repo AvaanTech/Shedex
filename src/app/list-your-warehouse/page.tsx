@@ -47,7 +47,7 @@ export default function ListYourWarehousePage() {
 
       <EnquirySection
         eyebrow="Get in touch"
-        title={<>Tell us what <span className="italic text-copper">you need.</span></>}
+        title={<>Tell us <span className="italic text-copper">your requirement.</span></>}
         intro="Share a few details, and a ShedEx expert will call you within 24 hours with warehouse options that match your needs."
         defaultType="list-space"
       />

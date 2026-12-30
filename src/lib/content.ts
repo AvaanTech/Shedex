@@ -82,7 +82,7 @@ export interface Service {
   icon: "search" | "hardhat" | "boxes" | "forklift";
   image: string;
   features: Feature[];
-  outcomes: string[];
+  outcomes: { icon: string; text: string }[];
   idealFor: string[];
 }
 
@@ -111,7 +111,11 @@ export const services: Service[] = [
       { title: "Space specifications", text: "Review temperature control, floor type, loading-dock capacity, security and fire-safety features before your site visit." },
       { title: "Real-time availability", text: "View current warehouse availability and avoid pursuing spaces that have already been leased." },
     ],
-    outcomes: ["Verified warehouse listings", "Site visits arranged for you", "Access transparent rental benchmarks"],
+    outcomes: [
+      { icon: "verified", text: "Verified warehouse listings" },
+      { icon: "calendar", text: "Site visits arranged for you" },
+      { icon: "receipt", text: "Access transparent rental benchmarks" },
+    ],
     idealFor: ["Manufacturers", "Third-party logistics (3PL) providers", "E-commerce & D2C brands", "Distributors"],
   },
   {
@@ -137,7 +141,12 @@ export const services: Service[] = [
       { title: "Flexible contract options", text: "Choose short- or long-term shared-warehousing arrangements to suit your business needs." },
       { title: "Shared resources", text: "Share equipment, staff and utilities with partner businesses to reduce operating costs." },
     ],
-    outcomes: ["Pay only for the space you use", "Reduce operating costs", "Flexible contract options", "Scale your space as your business grows"],
+    outcomes: [
+      { icon: "ruler", text: "Pay only for the space you use" },
+      { icon: "savings", text: "Reduce operating costs" },
+      { icon: "contract", text: "Flexible contract options" },
+      { icon: "trending", text: "Scale your space as your business grows" },
+    ],
     idealFor: ["Start-ups & SMEs", "Brands expanding into new markets", "Businesses managing seasonal inventory"],
   },
   {
@@ -163,8 +172,12 @@ export const services: Service[] = [
       { title: "Temporary staffing", text: "Additional staff for short-term projects and seasonal demand." },
       { title: "Supervisory staff", text: "Experienced supervisors to oversee teams and manage day-to-day warehouse operations." },
     ],
-    outcomes: ["Rapid staff deployment", "Verified and trained workforce", "Flexible staffing options"],
-    idealFor: ["High-volume fulfilment centres", "Seasonal businesses", "New warehouse setup"],
+    outcomes: [
+      { icon: "speed", text: "Rapid staff deployment" },
+      { icon: "support", text: "Verified and trained workforce" },
+      { icon: "users", text: "Flexible staffing options" },
+    ],
+    idealFor: ["High-volume fulfilment centres", "Seasonal businesses", "New warehouse setups"],
   },
   {
     slug: "capex-support",
@@ -188,7 +201,11 @@ export const services: Service[] = [
       { title: "New warehouse launches", text: "Setting up a new warehouse? Access the essential equipment and systems you need to get started." },
       { title: "Equipment and technology", text: "Access barcode scanners, computers and hand pallet trucks through flexible financing." },
     ],
-    outcomes: ["Avoid large upfront investments", "Get your warehouse operational sooner", "Predictable monthly payments"],
+    outcomes: [
+      { icon: "wallet", text: "Avoid large upfront investments" },
+      { icon: "speed", text: "Get your warehouse operational sooner" },
+      { icon: "calendar", text: "Predictable monthly payments" },
+    ],
     // Written in black (no highlight) in both versions of the doc; applied as given.
     idealFor: ["Small scale Industries", "B2B Operators", "Landlords Assets"],
   },
@@ -242,7 +259,7 @@ export const audiences: Audience[] = [
     id: "d2c",
     label: "Logistics service providers",
     title: "Warehouse space for logistics service providers",
-    text: "For logistics service providers, ShedEx helps you find warehouse space in key locations, with staffing and distribution support to serve your clients efficently.",
+    text: "For logistics service providers, ShedEx helps you find warehouse space in key locations, with staffing and distribution support to serve your clients efficiently.",
     benefits: ["Warehouses in key logistics locations ", "Flexible space options", "Staffing and distribution support"],
     image: images.parcel,
     cta: { label: "Find Warehouse Space", href: "/contact?type=find-space" },
@@ -264,10 +281,10 @@ export const metrics = [
   { value: 35, suffix: "+", label: "Warehouses listed" },
   { value: 50, suffix: "+", label: "Cities covered" },
   { value: 500, suffix: "+", label: "Pincodes served" },
-  { value: 98, suffix: "%", label: "Customer satisfaction" },
-  { value: 100, suffix: "+", label: "Manpower strength" },
-  { value: 100, suffix: "+", label: "Distribution installations" },
-  { value: 10, suffix: "+", label: "Clients served" },
+  // { value: 98, suffix: "%", label: "Customer satisfaction" },
+  // { value: 100, suffix: "+", label: "Manpower strength" },
+  // { value: 100, suffix: "+", label: "Distribution installations" },
+  // { value: 10, suffix: "+", label: "Clients served" },
 ] as const;
 
 export interface City {
@@ -351,7 +368,7 @@ export const pillars = [
 
 /** Step numbers are drawn by the component, so the "1." prefixes from the doc are left out. */
 export const processSteps = [
-  { title: "Tell us what you need.", text: "Share your location, space, infrastructure and timeline requirements in a simple two-minute form or over a quick call." },
+  { title: "Let us know what you need.", text: "Share your location, space, infrastructure and timeline requirements in a simple two-minute form or over a quick call." },
   { title: "Review your verified shortlist.", text: "We shortlist available, inspected warehouses and provide clear rental benchmarks." },
   { title: "Visit the shortlisted warehouses and finalise the terms.", text: "We’ll arrange site visits and support you as you finalise the terms with the warehouse owner." },
   { title: "Move in with the support you need.", text: "Access additional manpower, distribution and CAPEX support as your operations get underway." },
@@ -451,7 +468,7 @@ export const formCopy: Record<"general" | "service", FormCopy> = {
     email: "Email",
     phone: "Phone Number",
     type: "What do you need?",
-    city: "City or PIN code",
+    city: "City or Pincode",
     area: "Space needed (sq. ft.)",
     message: "Tell us more",
     consent: "I agree that ShedEx can contact me about this enquiry. I have read the",

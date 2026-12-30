@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BriefcaseBusiness, Check, Clock, Mail, MapPin } from "lucide-react";
-import { applyHref, formatExperience, getJob, jobs } from "@/lib/careers";
-import { company, images } from "@/lib/content";
+import { BriefcaseBusiness, Check, Clock, GraduationCap, MapPin } from "lucide-react";
+import { formatExperience, getJob, jobs } from "@/lib/careers";
+import { images } from "@/lib/content";
+import { ApplyMenu } from "@/components/apply-menu";
 import { PageHero } from "@/components/page-hero";
-import { ButtonLink, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 
 export function generateStaticParams() {
   return jobs.map((j) => ({ slug: j.slug }));
@@ -25,12 +26,12 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
     { icon: MapPin, label: "Location", value: job.locations.join(" / ") },
     { icon: BriefcaseBusiness, label: "Employment type", value: job.employmentType },
     { icon: Clock, label: "Experience", value: formatExperience(job.experience) },
+    ...(job.qualification ? [{ icon: GraduationCap, label: "Qualification", value: job.qualification }] : []),
   ];
   const lists = [
     { title: "What you’ll do", items: job.responsibilities },
     { title: "What we’re looking for", items: job.requirements },
   ];
-  const mailHref = `mailto:${job.contactEmail ?? company.email}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
 
   return (
     <>
@@ -41,7 +42,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
         image={images.highFive}
         crumbs={[{ label: "Careers", href: "/careers" }, { label: job.title }]}
       >
-        <ButtonLink href={applyHref(job)} variant="light">Apply Now</ButtonLink>
+        <ApplyMenu job={job} variant="light" align="left" />
       </PageHero>
 
       <section className="py-16 sm:py-24">
@@ -74,10 +75,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
               ))}
             </dl>
             <div className="mt-7 grid gap-3 border-t border-line pt-7">
-              <ButtonLink href={applyHref(job)}>Apply Now</ButtonLink>
-              <ButtonLink href={mailHref} variant="ghost" arrow={false}>
-                <Mail className="size-4" aria-hidden /> Email your CV
-              </ButtonLink>
+              <ApplyMenu job={job} align="left" />
             </div>
           </aside>
         </Container>

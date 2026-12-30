@@ -3,6 +3,8 @@
  * filters, tab counts, detail pages and sitemap all follow.
  */
 
+import { company } from "./content";
+
 export interface Job {
   slug: string;
   title: string;
@@ -13,6 +15,7 @@ export interface Job {
   employmentType: string;
   /** Years of experience, inclusive. */
   experience: { min: number; max: number };
+  qualification?: string;
   isNew?: boolean;
   /** Optional HR contact email overriding `company.email`. */
   contactEmail?: string;
@@ -21,7 +24,6 @@ export interface Job {
   requirements: string[];
 }
 
-/** TODO(HR): roles come from the design reference; confirm each one, and its drafted responsibilities and requirements, before launch. */
 export const jobs: Job[] = [
   {
     slug: "team-lead-hub-operations-in-charge",
@@ -31,6 +33,7 @@ export const jobs: Job[] = [
     locations: ["Red Hills, Chennai"],
     employmentType: "Full-Time",
     experience: { min: 0, max: 2 },
+    qualification: "Graduate in any discipline",
     isNew: true,
     contactEmail: "hr@shedex.in",
     summary:
@@ -59,37 +62,50 @@ export const jobs: Job[] = [
       "Graduate in any discipline.",
     ],
   },
-  {
-    slug: "customer-service-associate",
-    title: "Customer Service Associate (CSA)",
-    department: "Customer Support",
-    icon: "headset",
-    locations: ["Hyderabad"],
-    employmentType: "Full-Time",
-    experience: { min: 0, max: 2 },
-    isNew: true,
-    summary:
-      "We are looking for a proactive and customer-oriented Customer Service Associate to join our team and help every customer get a clear, timely answer.",
-    responsibilities: [
-      "Respond to customer enquiries by phone and email",
-      "Keep accurate records of conversations and follow-ups",
-      "Coordinate with internal teams to resolve open issues",
-      "Share recurring customer feedback with the team",
-    ],
-    requirements: [
-      "Clear spoken and written communication",
-      "A patient, customer-first approach",
-      "Comfortable working with everyday office software",
-    ],
-  },
 ];
 
 export const getJob = (slug: string | null | undefined): Job | undefined => jobs.find((j) => j.slug === slug);
 
 export const formatExperience = ({ min, max }: Job["experience"]): string => `${min} – ${max} Years`;
 
-/** Opens the contact form with the careers type and this role filled in. */
-export const applyHref = (job: Job): string => `/contact?type=careers&role=${job.slug}`;
+export const getContactEmail = (job: Job): string => job.contactEmail ?? company.email;
+
+export interface ApplyLink {
+  label: string;
+  href: string;
+}
+
+/** Mail apps offered by "Apply Now", each opening a pre-filled application email. */
+export function getApplyLinks(job: Job): ApplyLink[] {
+  const to = encodeURIComponent(getContactEmail(job));
+  const subject = encodeURIComponent(`Application for ${job.title} – ${job.locations.join(" / ")}`);
+  const body = encodeURIComponent(
+    [
+      "Dear ShedEx HR Team,",
+      "",
+      `I would like to apply for the position of ${job.title} (${job.locations.join(" / ")}).`,
+      "",
+      "My details:",
+      "Full name: ",
+      "Phone number: ",
+      "Current location: ",
+      "Qualification: ",
+      "Total experience: ",
+      "Notice period: ",
+      "",
+      "I have attached my updated resume for your review.",
+      "",
+      "Thank you,",
+      "",
+    ].join("\r\n"),
+  );
+  return [
+    { label: "Gmail", href: `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}` },
+    { label: "Outlook", href: `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${subject}&body=${body}` },
+    { label: "Yahoo Mail", href: `https://compose.mail.yahoo.com/?to=${to}&subject=${subject}&body=${body}` },
+    { label: "Other mail app", href: `mailto:${getContactEmail(job)}?subject=${subject}&body=${body}` },
+  ];
+}
 
 /** A candidate's own experience; a role matches when its range overlaps. */
 export const experienceBands = [
@@ -109,6 +125,6 @@ export const careerValues = [
   { title: "Solve real problems", text: "Tackle the everyday challenges businesses face when finding and managing warehouses.", icon: "lightbulb" },
   { title: "Grow with guidance", text: " Learn from experienced colleagues and develop your skills with clear goals.", icon: "trending" },
   { title: "Own your work", text: "Make decisions, follow through and see the results.", icon: "target" },
-  { title: "Your wellbeing matters", text: "Your wellbeing mattersWe support your health and encourage a healthy work-life balance.", icon: "heart" },
+  { title: "Your well-being matters", text: "Your well-being matters.We support your health and encourage a healthy work-life balance.", icon: "heart" },
   { title: "Everyone belongs", text: "People from different backgrounds working towards a shared goal.", icon: "users" },
 ] as const;

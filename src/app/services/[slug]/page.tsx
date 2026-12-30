@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getService, serviceToEnquiry, services } from "@/lib/content";
 import { ServiceCard } from "@/components/blocks";
@@ -44,32 +43,39 @@ export default async function ServicePage({
           { label: service.name },
         ]}
       >
-        <ButtonLink href="#enquire" variant="light">
+        {/* <ButtonLink href="#enquire" variant="light">
           {service.heroCta}
-        </ButtonLink>
+        </ButtonLink> */}
       </PageHero>
 
-      {/* Outcomes strip */}
+      {/* Outcomes strip: same look as the services index strip, without its link arrows */}
       <section className="border-b border-line bg-white">
-        <Container
-          className={cn(
-            "grid gap-6 py-8",
-            service.outcomes.length > 3
-              ? "sm:grid-cols-2 lg:grid-cols-4"
-              : "sm:grid-cols-3",
-          )}
-        >
-          {service.outcomes.map((o) => (
-            <p
-              key={o}
-              className="flex items-center gap-3 font-semibold text-ink"
-            >
-              <span className="grid size-8 place-items-center rounded-full bg-sand text-copper">
-                <Check className="size-4" aria-hidden />
-              </span>
-              {o}
-            </p>
-          ))}
+        <Container>
+          <ul
+            className={cn(
+              "grid gap-px bg-line",
+              service.outcomes.length > 3
+                ? "sm:grid-cols-2 lg:grid-cols-4"
+                : "md:grid-cols-3",
+            )}
+          >
+            {service.outcomes.map((o) => {
+              const OutcomeIcon = icons[o.icon];
+              return (
+                <li
+                  key={o.text}
+                  className="flex items-center gap-5 bg-white px-5 py-7 md:flex-col md:items-start md:gap-7 md:px-7 md:py-10 lg:py-12"
+                >
+                  <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-ink text-gold">
+                    <OutcomeIcon className="size-8" aria-hidden />
+                  </span>
+                  <span className="font-display text-2xl leading-tight tracking-tight text-ink text-balance xl:text-3xl">
+                    {o.text}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </Container>
       </section>
 
@@ -160,7 +166,7 @@ export default async function ServicePage({
         <Container>
           <SectionHeading
             eyebrow="Explore more services"
-            title="Related services"
+            title="Other services"
           />
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {related.map((s) => (

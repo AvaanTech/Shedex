@@ -1,7 +1,8 @@
 import {
   Boxes, ChartNoAxesColumnIncreasing, ClipboardList, Forklift, GraduationCap, HardHat,
   Headset, Heart, Lightbulb, MapPinned, RadioTower, Scale, Search, Target, TrendingUp,
-  UserRoundCheck, UsersRound, Workflow, type LucideIcon,
+  UserRoundCheck, UsersRound, Workflow, BadgeCheck, CalendarCheck, FileCheck, PiggyBank,
+  ReceiptIndianRupee, Ruler, Wallet, Zap, type LucideIcon,
 } from "lucide-react";
 
 /** Maps content-layer icon keys to Lucide components, keeping content.ts framework-free. */
@@ -24,4 +25,12 @@ export const icons: Record<string, LucideIcon> = {
   target: Target,
   heart: Heart,
   users: UsersRound,
+  verified: BadgeCheck,
+  calendar: CalendarCheck,
+  contract: FileCheck,
+  savings: PiggyBank,
+  receipt: ReceiptIndianRupee,
+  ruler: Ruler,
+  wallet: Wallet,
+  speed: Zap,
 };

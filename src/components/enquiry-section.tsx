@@ -22,7 +22,7 @@ export function EnquirySection({
   eyebrow = "Let’s get connected",
   title = (
     <>
-      Tell us what you need. <span className="italic text-copper">We’ll help you find the right solution.</span>
+      Tell us your requirement. <span className="italic text-copper">We’ll help you find the right solution.</span>
     </>
   ),
   intro = "Share a few details about your requirements, and a ShedEx specialist will contact you within 24 hours with suitable options.",

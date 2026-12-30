@@ -26,9 +26,7 @@ import {
 import { AudienceTabs } from "@/components/audience-tabs";
 import {
   CityGrid,
-  MetricsBand,
   PillarsGrid,
-  ProcessSteps,
   RecommendedServices,
   ServiceCard,
 } from "@/components/blocks";
@@ -36,6 +34,8 @@ import { CountUp } from "@/components/count-up";
 import { EnquirySection } from "@/components/enquiry-section";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { LogoMarquee } from "@/components/logo-marquee";
+import { NumbersPanel } from "@/components/numbers-panel";
+import { ProcessTimeline } from "@/components/process-timeline";
 import { Reveal } from "@/components/reveal";
 import {
   ButtonLink,
@@ -234,13 +234,7 @@ function HowItWorks() {
   return (
     <section className="pb-24 sm:pb-32">
       <Container>
-        <SectionHeading
-          eyebrow="How it works"
-          title="From requirement to move-in, made simple."
-        />
-        <Reveal className="mt-14">
-          <ProcessSteps />
-        </Reveal>
+        <ProcessTimeline />
       </Container>
     </section>
   );
@@ -269,14 +263,7 @@ function Numbers() {
   return (
     <section className="py-24 sm:py-32">
       <Container>
-        <SectionHeading
-          eyebrow="ShedEx in numbers"
-          title="Scale you can build on."
-        />
-        <Reveal className="mt-14 space-y-5">
-          <MetricsBand items={metrics.slice(0, 4)} />
-          <MetricsBand items={metrics.slice(4)} />
-        </Reveal>
+        <NumbersPanel />
       </Container>
     </section>
   );

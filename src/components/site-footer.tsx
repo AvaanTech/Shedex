@@ -36,7 +36,7 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-ink text-white">
       <div className="blueprint absolute inset-0 opacity-60" aria-hidden />
       <Container className="relative">
-        <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+        {/* <div className="grid gap-10 border-b border-white/10 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-end">
           <p className="max-w-xl font-display text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.05] tracking-tight">
             {headline[0]} <span className="italic text-gold">{headline[1]}</span>
           </p>
@@ -44,11 +44,11 @@ export function SiteFooter() {
             <Link href="/contact?type=find-space" className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink hover:bg-gold">
               Find a warehouse <ArrowUpRight className="size-4" aria-hidden />
             </Link>
-           {/* <Link href="/list-your-warehouse" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white hover:text-ink">
+           <Link href="/list-your-warehouse" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white hover:text-ink">
               List your space
-            </Link> */}
+            </Link>
           </div>
-        </div>
+        </div> */}
 
         <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>

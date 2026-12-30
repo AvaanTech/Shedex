@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { images, services } from "@/lib/content";
 import { icons } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
@@ -28,14 +28,19 @@ export default function ServicesPage() {
       {/* Quick index */}
       <section className="border-b border-line bg-white">
         <Container>
-          <ul className="grid divide-y divide-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s) => {
               const Icon = icons[s.icon];
               return (
-                <li key={s.slug}>
-                  <a href={`#${s.slug}`} className="group flex items-center gap-3 px-2 py-5 text-sm font-semibold text-ink hover:text-copper sm:flex-col sm:items-start sm:px-5 sm:py-7">
-                    <Icon className="size-5 text-copper" aria-hidden />
-                    {s.name}
+                <li key={s.slug} className="bg-white">
+                  <a href={`#${s.slug}`} className="group flex h-full flex-col px-5 py-9 transition-colors hover:bg-paper focus-visible:bg-paper sm:px-7 lg:py-12">
+                    <span className="flex items-center justify-between">
+                      <span className="grid size-16 place-items-center rounded-2xl bg-ink text-gold transition-colors group-hover:bg-copper group-hover:text-white">
+                        <Icon className="size-8" aria-hidden />
+                      </span>
+                      <ArrowDown className="size-6 text-copper transition-transform group-hover:translate-y-1" aria-hidden />
+                    </span>
+                    <span className="mt-7 font-display text-2xl leading-tight tracking-tight text-ink xl:text-3xl">{s.name}</span>
                   </a>
                 </li>
               );
@@ -55,9 +60,9 @@ export default function ServicesPage() {
                 <Reveal className={flip ? "lg:order-2" : undefined}>
                   <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem]">
                     <Image src={s.image} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-                    <span className="absolute left-6 top-6 rounded-full bg-paper/90 px-4 py-2 font-display text-sm text-ink backdrop-blur">
+                    {/* <span className="absolute left-6 top-6 rounded-full bg-paper/90 px-4 py-2 font-display text-sm text-ink backdrop-blur">
                       {String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-                    </span>
+                    </span> */}
                   </div>
                 </Reveal>
                 <Reveal delay={0.1}>

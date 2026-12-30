@@ -2,8 +2,9 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { ArrowRight, BriefcaseBusiness, ChevronDown, Clock, LayoutGrid, MapPin, Search, SlidersHorizontal, X, type LucideIcon } from "lucide-react";
-import { applyHref, experienceBands, formatExperience, type Job } from "@/lib/careers";
+import { experienceBands, formatExperience, type Job } from "@/lib/careers";
 import { cn } from "@/lib/utils";
+import { ApplyMenu } from "./apply-menu";
 import { icons } from "./icons";
 import { JobDetailsModal } from "./job-details-modal";
 import { ButtonLink } from "./ui";
@@ -73,7 +74,7 @@ function JobCard({ job, onViewDetails }: { job: Job; onViewDetails: (job: Job) =
     { icon: Clock, label: "Experience", value: formatExperience(job.experience) },
   ];
   return (
-    <article className="flex h-full flex-col rounded-[1.5rem] border border-line bg-white p-6 shadow-[0_20px_50px_-35px_rgb(11_27_51/0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-copper/40 hover:shadow-[0_24px_60px_-30px_rgb(11_27_51/0.35)] sm:p-7 lg:p-6 xl:p-8">
+    <article className="relative flex h-full flex-col rounded-[1.5rem] border border-line bg-white p-6 shadow-[0_20px_50px_-35px_rgb(11_27_51/0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-copper/40 hover:shadow-[0_24px_60px_-30px_rgb(11_27_51/0.35)] sm:p-7 lg:p-6 xl:p-8">
       <div className="flex items-start gap-4">
         <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sand text-copper">
           <Icon className="size-5" aria-hidden />
@@ -102,14 +103,13 @@ function JobCard({ job, onViewDetails }: { job: Job; onViewDetails: (job: Job) =
           type="button"
           onClick={() => onViewDetails(job)}
           aria-label={`View details: ${job.title}`}
-          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-copper"
+          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-ink transition-colors after:absolute after:inset-0 after:rounded-[1.5rem] hover:text-copper"
         >
           View Details
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
         </button>
-        <ButtonLink href={applyHref(job)} variant="ghost" className="border-copper px-4 py-3 text-copper xl:px-5 hover:border-copper hover:bg-copper hover:text-white">
-          Apply Now<span className="sr-only">: {job.title}</span>
-        </ButtonLink>
+        {/* Sits above the "View Details" overlay that makes the whole card clickable. */}
+        <ApplyMenu job={job} variant="outline" className="z-10 ml-auto" />
       </div>
     </article>
   );
